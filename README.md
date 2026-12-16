@@ -1,29 +1,26 @@
+# UM8s OP13 OOS/COS Detox
 
-# UltraM8's OP13 OOS DETOX
+**Target:** OnePlus 13 (`GLO CPH2653` tested) OxygenOS/ColorOS 16/17
+**Requirements:** KernelSU (+ its forks) / Magisk / APatch
 
-## A small module with essential components for oneplus 13 OOS
+OnePlus 13 optimization module that removes hidden tracking/telemetry, excessive logging overhead, background drain, improves Wi-Fi/cellular, GPS, app responsiveness, and fast charging
+---
 
-## Battery
-> Disabled various OPlus logging/tracking mechanisms
+## Features
 
-> GMS doze
+### Battery & Privacy
+- **Stops OPPO / Qualcomm background logging & telemetry:** Disables hidden diagnostic services, crash/dump collectors, telemetry, and usage trackers while leaving essential components intact.
+- **Blocks OPLUS tracking & ad domains:** Includes a systemless `hosts` list for OPPO/HeyTap analytics and ads. If you already use another `hosts` module, your rules are merged automatically instead of conflicting.
+- **Google Play Services (GMS) Doze:** Restricts background wakeups, telemetry services, and unused permissions (`Nearby/UWB/Health`) to cut idle drain. Unused if you already use another GMS Doze module to prevent conflicts.
 
-> Disabled various GMS services to reduce drain
+### Connectivity & GPS
+- **Wi-Fi & Network:** Improves Wi-Fi stability and speed, stops background Wi-Fi/Bluetooth scanning, and reduces network latency.
+- **Modem:** Enables extra radio power-saving modes and silences cellular/IMS debug logs.
+- **GPS / GNSS:** Uses GrapheneOS SUPL/NTP servers for faster, private locks with full positioning and intermediate fixes enabled.
 
-## Charging
-> UFCS (9.5A) charging support for non-cn models
+### Performance & Charging
+- **Storage & Memory:** Enables OnePlus 13's gated F2FS/UFS storage tuning and tiered ZRAM swappiness, plus smoother binder scheduling.
+- **Faster UI & Camera:** Pre-compiles Camera, SystemUI, Settings, and Gallery for faster app launches.
+- **Fast Charging:** Includes updated thermal and PPS/UFCS fast-charging profiles for OnePlus 13.
 
-> PPS (40-55W/5A-6A) charging for all models
-
-> Fixed missing PPS charging temp control
-
-## Miscellaneous
-> Disabled WiFi country code restrictions & enabled lowlatency mode
-
-> Added cellular config from fx8u (experimental)
-
-> Merged LTPO config from fx8u
-
-> Disabled launcher swipe left for google newsfeed
-
-> Added more music apps to dynamic island
+---

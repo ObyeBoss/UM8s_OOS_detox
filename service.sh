@@ -1,38 +1,102 @@
 #!/system/bin/sh
-resetprop -p --delete persist.vendor.ims.disableDebugLogs; resetprop -p --delete persist.vendor.ims.disableIMSLogs; resetprop -p --delete persist.vendor.ims.disableQXDMLogs; resetprop -p --file "$MODPATH"/persist.prop
-(
-  while [ "$(getprop sys.boot_completed)" != "1" ]; do
-    sleep 1
+resetprop -n --file "$MODDIR/persist.prop"
+
+while [ "$(getprop sys.boot_completed)" != "1" ]; do
+  sleep 1
+done
+
+# postboot overrides
+resetprop -p persist.sys.oplus.gps.intermediatePosReport enable; resetprop -p persist.sys.oplus.gps.intermediatePosAccThres 5000; resetprop -p persist.sys.oplus.wifi.fulldump.enable 0; resetprop -p persist.device_config.runtime_native.metrics.write-to-statsd false; resetprop -p persist.sys.log.user 0; resetprop -p persist.sys.doDump.Switch 0; resetprop sys.oplus.wifi.dump.enable 0; resetprop sys.oplus.wifi.dump.needupload 0; resetprop debug.sf.oplus_display_trace.enable 0; resetprop vendor.swvdec.log.level 0
+
+sleep 3
+
+for spd in window_animation_scale transition_animation_scale animator_duration_scale; do
+  settings put global "$spd" 0.43
+done
+
+# disable google discover -1 screen
+#settings put secure assistant_screen_type 0
+#settings put secure assistant_screen_type_left_enable 0
+
+# log cleanup
+rm -rf /mnt/oplus/op2/media/log/* /data/vendor/cam_alog/* /data/vendor/imslogs/* /data/vendor/tombstones/wifi/* /data/debugging/netconfig/* /data/persist_log/DCS/de/* /data/persist_log/DCS/en/* /data/persist_log/olc/* /data/persist_log/postman/* /data/persist_log/stamp/* /data/oppo/log/* /data/user_de/0/com.oplus.statistics.rom/databases/* > /dev/null 2>&1
+
+# wifi buff
+cmd wifi force-country-code enabled US; cmd wifi set-verbose-logging disabled; echo "1" > /proc/sys/net/ipv4/tcp_window_scaling; echo "3" > /proc/sys/net/ipv4/tcp_fastopen; echo "300" > /proc/sys/net/ipv4/tcp_max_reordering; echo "bbr" > /proc/sys/net/ipv4/tcp_congestion_control; echo "0" > /proc/sys/net/ipv4/tcp_slow_start_after_idle; echo "1" > /proc/sys/net/ipv4/tcp_no_metrics_save; echo "19 3 45 3 2" > /sys/class/net/wlan0/unit_test_target
+
+/system_ext/bin/oplus_system_debug binder_async_ux_enable; setprop persist.sys.oplus.f2fstune 1; /system_ext/bin/oplus_f2fs_ufs_tune.sh apply
+
+# logging nop
+diag_socket_log -k; diag_mdlog -k; setprop ctl.stop sensor_logger_qxdm_stop; setprop ctl.start sensor_logger_qxdm_stop; setprop ctl.stop wifidriverlog_always_on; /system_ext/bin/oplus_system_debug page_owner_disable; /system_ext/bin/oplus_system_debug fulldump_disable; echo "0 0 0 0" > /proc/sys/kernel/printk; echo "4 2 11 0" > /sys/class/net/wlan0/unit_test_target; echo "4 2 12 0" > /sys/class/net/wlan0/unit_test_target
+for proc in criticallog bsp_kevent oplus_kevents vendor.ipacm-diag vendor.ss_ramdump; do
+  stop "$proc"
+done
+for sys in /sys/kernel/tracing/tracing_on /sys/kernel/tracing/events/enable /sys/kernel/tracing/events/camera/cam_tracing_mark_write/enable /sys/kernel/tracing/events/camera/cam_log_debug/enable /sys/kernel/tracing/events/camera/cam_log_event/enable /sys/module/subsystem_restart/parameters/enable_ramdumps /sys/module/subsystem_restart/parameters/enable_mini_ramdumps; do
+  echo "0" > "$sys"
+done
+for inst in /sys/kernel/tracing/instances/*; do
+  [ -d "$inst" ] || continue; echo "0" > "$inst/tracing_on"; echo "0" > "$inst/events/enable"
+done
+for proc in bsp_kevent criticallog cnss_diag ostatsd ostats_pullerd ostats_tpd oplus_gaia "oplus.hardware.olc-2-0" oplus_kevent opluscvtmanager opluscvttraced phoenix_log_manager; do
+  pgrep -f "$proc" > /dev/null && { stop "$proc"; setprop ctl.stop "$proc"; sleep 1; [ "$(pgrep -f "$proc")" ] && pkill -9 -x "$proc"; }
+done
+for stns in activity_starts_logging_enabled gps_automatic_logs_switch gps_debug_level ble_scan_always_enabled wifi_scan_always_enabled wifi_wakeup_enabled send_action_app_error; do
+  settings put global "$stns" 0
+done
+settings put system oplus.minidump.log.count 0
+for deconf in "runtime_native/metrics.write-to-statsd" "wifi/abnormal_connection_failure_bugreport_enabled" "telephony/is_telephony_anomaly_report_enabled" "odad/cobalt_trusted_logging_enabled" "odad/hummingbird_westworld_logging_enabled" "odad/log_classification_latency_westworld"; do
+  cmd device_config put "${deconf%/*}" "${deconf#*/}" false
+done
+
+# counter nop
+[ -w /sys/class/kgsl/kgsl-3d0/perfcounter ] && echo "0" > /sys/class/kgsl/kgsl-3d0/perfcounter
+
+# gatekept 23821 swappiness
+P=/sys/module/oplus_bsp_zram_opt/parameters; echo "70" > $P/vm_swappiness_threshold1; echo "4096" > $P/swappiness_threshold1_size; echo "90" > $P/vm_swappiness_threshold2; echo "2048" > $P/swappiness_threshold2_size; echo "1" > $P/dynamic_direct_swappiness; echo "1200" > $P/dynamic_direct_swappiness_threshold
+
+# oos/cos bloat
+for pkg in "com.heytap.htms" "com.heytap.mcs" "com.oplus.statistics.rom" "com.oplus.postmanservice" "com.oplus.olc" "com.oplus.engineernetwork" "com.oplus.logkit" "com.oplus.onetrace" "com.oplus.lfeh" "com.oplus.powermonitor" "com.oplus.stdid" "com.oplus.qualityprotect"; do
+  am set-standby-bucket "$pkg" restricted; cmd appops set --uid "$pkg" RUN_IN_BACKGROUND ignore >/dev/null 2>&1; cmd appops set --uid "$pkg" RUN_ANY_IN_BACKGROUND ignore >/dev/null 2>&1; cmd appops set --uid "$pkg" SCHEDULE_EXACT_ALARM deny >/dev/null 2>&1; cmd appops set --uid "$pkg" WAKE_LOCK deny >/dev/null 2>&1; cmd deviceidle whitelist -"$pkg" >/dev/null 2>&1; cmd deviceidle sys-whitelist -"$pkg" >/dev/null 2>&1; cmd deviceidle except-idle-whitelist -"$pkg" >/dev/null 2>&1; pkill -9 -f "$pkg" > /dev/null 2>&1; pm disable-user --user 0 "$pkg" > /dev/null 2>&1
+done
+
+#UID=$(dumpsys package com.oplus.statistics.rom | awk -F= '/userId=/{print $2; exit}'); [ -n "$UID" ] && cmd netpolicy add restrict-background-blacklist "$UID" >/dev/null 2>&1
+#pm disable com.oplus.engineernetwork/com.oplus.engineernetwork.minidumpservice.ModemMinidumpPackageService
+
+# aot speedup
+for app in "com.oplus.camera" "com.android.cameraextensions" "com.android.systemui" "com.android.settings" "com.oneplus.gallery"; do
+  cmd package compile -m speed "$app"
+done
+
+# google opt
+sleep 25
+
+gms_mods=0
+for mod in /data/adb/modules/*; do
+  [ -d "$mod" ] || continue; [ "$mod" = "$MODDIR" ] && continue; [ -f "$mod/disable" ] || [ -f "$mod/remove" ] && continue; [ -n "$(find "$mod" -type f \( -name '*.sh' -o -name '*.xml' \) -exec grep -lE 'com\.google\.android\.gms|com\.google\.android\.gsf' {} + 2>/dev/null)" ] && { gms_mods=1; break; }
+done
+
+if [ "$gms_mods" -eq 0 ]; then
+  sed -i 's/^DETOXGMS=0$/DETOXGMS=1/' "$MODDIR/uninstall.sh" 2>/dev/null
+  for perm in android.permission.NEARBY_WIFI_DEVICES android.permission.UWB_RANGING $(dumpsys package com.google.android.gms | awk '/android\.permission\.health\..*granted=true/{sub(/:.*/,""); print $1}'); do
+    pm revoke com.google.android.gms "$perm" >/dev/null 2>&1
   done
-  SRC="$MODPATH/oplus_media_controller_config_sp.xml"; DEST_DIR="/data/user_de/0/com.android.systemui/shared_prefs"; DEST="$DEST_DIR/oplus_media_controller_config_sp.xml"
-  [ ! -d "$DEST_DIR" ] && sleep 1
-  cp "$SRC" "$DEST"; EXISTING_FILE=$(find "$DEST_DIR" -type f | head -n 1)
-  if [ -n "$EXISTING_FILE" ]; then
-    OWNER=$(stat -c '%U:%G' "$EXISTING_FILE"); CONTEXT=$(ls -Z "$EXISTING_FILE" | awk '{print $4}')
-  else
-    OWNER="u0_a230:u0_a230"; CONTEXT="u:object_r:app_data_file:s0"
-  fi
-  chown "$OWNER" "$DEST"; chmod 660 "$DEST"; chcon "$CONTEXT" "$DEST"
-)&
-sleep 15; rm -rf /data/tombstones/*; rm -rf /mnt/oplus/op2/media/log/*; cmd wifi force-country-code enabled 00; cmd wifi set-verbose-logging disabled; echo "1" > /proc/sys/net/ipv4/tcp_window_scaling; echo "900" > /proc/sys/net/ipv4/tcp_max_reordering; echo "bbr" > /proc/sys/net/ipv4/tcp_congestion_control; echo "0" > /proc/sys/net/ipv4/tcp_slow_start_after_idle; echo "0" > /proc/sys/net/ipv4/tcp_no_metrics_save
-(
-  sleep 10; su -c "pm disable com.google.android.googlequicksearchbox"; sleep 5; su -c "pm enable com.google.android.googlequicksearchbox"
-  pm list packages | sed 's/package://' | grep -v -E '^(vendor\.qti|com\.qti)\.' | while read -r pkg; do
-    su -c "pm disable $pkg/.service.ReceiverService" >/dev/null 2>&1
+
+  for ops in ACTIVITY_RECOGNITION BODY_SENSORS BODY_SENSORS_BACKGROUND RUN_IN_BACKGROUND RUN_ANY_IN_BACKGROUND; do
+    cmd appops set --uid com.google.android.gms $ops ignore
   done
-  for proc in tcpdump tcpdump_odm cnss_cli cnss_diag cnss-daemon; do
-    if pgrep -f "$proc" > /dev/null; then
-      su -c killall -q "$proc"; sleep 1; [ "$(pgrep -f "$proc")" ] && su -c killall -q -9 "$proc"
-    fi
+  cmd appops set --uid com.google.android.gms SCHEDULE_EXACT_ALARM deny; cmd appops set --uid com.google.android.gms WAKE_LOCK deny
+
+  am set-standby-bucket --user 0 com.google.android.gms rare; am set-standby-bucket --user 0 com.google.android.gsf rare
+
+  for srv in thunderbird.EmergencyLocationService thunderbird.EmergencyPersistentService health.tracking.api.ExercisePersistentService health.tracking.passive.init.PassivePersistentService ads.AdRequestBrokerService ads.measurement.GmpConversionTrackingBrokerService ads.social.GcmSchedulerWakeupService ads.identifier.service.AdvertisingIdNotificationService ads.identifier.service.AdvertisingIdService ads.jams.NegotiationService ads.cache.CacheBrokerService ads.settings.AdsSettingsActivityService ads.GservicesValueBrokerService ads.MobileAdsSettingManagerService ads.config.FlagsReceiver adid.service.AdIdProviderService adsidentity.service.AdServicesExtDataStorageService nearby.mediums.nearfieldcommunication.NfcAdvertisingService analytics.AnalyticsTaskService analytics.internal.PlayLogReportingService analytics.AnalyticsReceiver analytics.service.AnalyticsService analytics.AnalyticsService common.stats.net.contentprovider.NetworkUsageContentProvider common.stats.GmsCoreStatsService common.stats.StatsUploadService common.stats.net.NetworkReportService stats.PlatformStatsCollectorService stats.eastworld.EastworldService stats.service.DropBoxEntryAddedService stats.service.DropBoxEntryAddedReceiver stats.DropBoxEntryAddedService westworld.WestworldService tron.CollectionService tron.AlarmReceiver clearcut.debug.ClearcutDebugDumpService clearcut.uploader.QosUploaderService clearcut.service.ClearcutLoggerService measurement.service.MeasurementBrokerService measurement.PackageMeasurementService measurement.PackageMeasurementReceiver measurement.PackageMeasurementTaskService measurement.AppMeasurementService measurement.AppMeasurementJobService measurement.AppMeasurementReceiver feedback.OfflineReportSendTaskService feedback.FeedbackAsyncService feedback.LegacyBugReportService googlehelp.metrics.ReportBatchedMetricsGcmTaskService googlehelp.service.GoogleHelpService presencemanager.service.PresenceManagerPresenceReportService usagereporting.service.UsageReportingIntentService crash.service.CrashReportService romanesco.ContactsLoggerUploadService backup.stats.BackupStatsService backup.component.FullBackupJobLoggerService enpromo.PromoInternalPersistentService enpromo.PromoInternalService nearby.messages.debug.DebugPokeService chimera.container.logger.ExternalDebugLoggerService magictether.logging.DailyMetricsLoggerService herrevad.service.HerrevadAndroidService nearby.exposurenotification.WakeUpService personalsafety.service.SndDetectionService; do
+    pm disable com.google.android.gms/."$srv" >/dev/null 2>&1
   done
-  for pkg in com.oplus.olc com.oplus.logkit com.oplus.engineernetwork com.oplus.onetrace com.oplus.postmanservice com.oplus.qualityprotect com.oplus.healthservice com.oplus.crashbox com.oplus.locationproxy com.oplus.lfeh com.heytap.htms com.heytap.mcs com.heytap.pictorial com.oplus.statistics.rom com.oplus.metis com.oplus.vdc; do
-    su -c "pm disable $pkg"
+
+  for deconf in "adservices/fledge_auction_server_enable_debug_reporting" "adservices/fledge_app_package_name_logging_enabled" "adservices/measurement_enable_source_debug_report" "adservices/Measurement__enable_aggregate_debug_reporting" "aicore/AicLogging__enable_model_and_engine_reuse_logging" "device_personalization_services/Captions__enable_clearcut_logging" "device_personalization_services/Overview__enable_pir_westworld_logging" "device_personalization_services/NowPlaying__ambient_music_enable_resource_download_logging" "on_device_personalization/fcp_enable_client_error_logging"; do
+    cmd device_config put "${deconf%/*}" "${deconf#*/}" false
   done
-  for srv in ads.AdRequestBrokerService ads.measurement.GmpConversionTrackingBrokerService ads.social.GcmSchedulerWakeupService ads.identifier.service.AdvertisingIdNotificationService ads.identifier.service.AdvertisingIdService .ads.jams.NegotiationService ads.cache.CacheBrokerService adid.service.AdIdProviderService adsidentity.service.AdServicesExtDataStorageService analytics.AnalyticsTaskService analytics.internal.PlayLogReportingService analytics.AnalyticsReceiver analytics.service.AnalyticsService common.stats.net.contentprovider.NetworkUsageContentProvider common.stats.GmsCoreStatsService common.stats.StatsuploadService stats.PlatformStatsCollectorService stats.eastworld.EastworldService westworld.WestworldService clearcut.debug.ClearcutDebugDumpService clearcut.uploader.QosupdaterService measurement.service.MeasurementBrokerService measurement.PackageMeasurementService measurement.PackageMeasurementReceiver measurement.PackageMeasurementTaskService feedback.OfflineReportSendTaskService feedback.FeedbackAsyncService nearby.exposurenotification.WakeUpService personalsafety.service.SndDetectionService; do
-    su -c "pm disable com.google.android.gms/.$srv" >/dev/null 2>&1
-  done
-  sleep 5
-  for pkg in com.google.android.gms com.google.android.gsf; do
-    cmd deviceidle whitelist -$pkg >/dev/null 2>&1; cmd deviceidle sys-whitelist -$pkg >/dev/null 2>&1
-  done
-)&
+fi
+
+for comp in "com.google.android.apps.work.clouddpc/com.google.android.apps.work.clouddpc.base.policy.services.ReportingPartialCollectionJobService" "com.google.android.apps.work.clouddpc/com.google.android.apps.work.clouddpc.base.policy.services.StatusReportJobService" "com.google.android.apps.work.clouddpc/com.google.android.apps.work.clouddpc.vanilla.bugreport.jobs.RemoteBugReportJobService" "com.google.mainline.telemetry/com.google.mainline.telemetry.TelemetryService"; do
+  pm disable "$comp" >/dev/null 2>&1
+done

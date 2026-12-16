@@ -1,5 +1,85 @@
 #!/system/bin/sh
-rm -rf /data/property/*
+DETOXGMS=0
+if [ -f "$MODDIR/persist.prop" ]; then
+  awk -F= '/^[a-zA-Z0-9_.-]+=/{print $1}' "$MODDIR/persist.prop" | while read -r prop; do
+    resetprop -p --delete "$prop" >/dev/null 2>&1
+  done
+fi
+for prop in persist.sys.oplus.gps.intermediatePosReport persist.sys.oplus.gps.intermediatePosAccThres persist.sys.oplus.f2fstune; do
+  resetprop -p --delete "$prop" >/dev/null 2>&1
+done
+for h in /data/adb/modules/*/system/etc/hosts /data/adb/modules/*/root/system/etc/hosts; do
+  [ -f "$h" ] && sed -i "/^# BEGIN $MODID$/,/^# END $MODID$/d" "$h"
+done
+STATE="/data/adb/.${MODID}-state"
+if [ -f "$STATE" ]; then
+  while read -r kind a b c; do
+    case "$kind" in
+      SETTING)
+        if [ "$b" = "null" ] || [ -z "$b" ]; then
+          settings delete global "$a" >/dev/null 2>&1
+        else
+          settings put global "$a" "$b" >/dev/null 2>&1
+        fi
+        ;;
+      SYS_SETTING)
+        if [ "$b" = "null" ] || [ -z "$b" ]; then
+          settings delete system "$a" >/dev/null 2>&1
+        else
+          settings put system "$a" "$b" >/dev/null 2>&1
+        fi
+        ;;
+      DECONF)
+        if [ "$b" = "null" ] || [ -z "$b" ]; then
+          cmd device_config delete "${a%/*}" "${a#*/}" >/dev/null 2>&1
+        else
+          cmd device_config put "${a%/*}" "${a#*/}" "$b" >/dev/null 2>&1
+        fi
+        ;;
+      PKG_ENABLE)
+        pm enable --user 0 "$a" >/dev/null 2>&1
+        ;;
+      COMP)
+        pm default-state "$a" >/dev/null 2>&1
+        ;;
+      BUCKET)
+        am set-standby-bucket --user 0 "$a" "$b" >/dev/null 2>&1
+        ;;
+      APPOP)
+        cmd appops set --uid "$a" "$b" "$c" >/dev/null 2>&1
+        ;;
+      GMS_COMP)
+        [ "$DETOXGMS" = "1" ] && pm default-state "$a" >/dev/null 2>&1
+        ;;
+      GMS_PERM)
+        [ "$DETOXGMS" = "1" ] && pm grant "$a" "$b" >/dev/null 2>&1
+        ;;
+      GMS_BUCKET)
+        [ "$DETOXGMS" = "1" ] && am set-standby-bucket --user 0 "$a" "$b" >/dev/null 2>&1
+        ;;
+      GMS_APPOP)
+        [ "$DETOXGMS" = "1" ] && cmd appops set --uid "$a" "$b" "$c" >/dev/null 2>&1
+        ;;
+      GMS_DECONF)
+        if [ "$DETOXGMS" = "1" ]; then
+          if [ "$b" = "null" ] || [ -z "$b" ]; then
+            cmd device_config delete "${a%/*}" "${a#*/}" >/dev/null 2>&1
+          else
+            cmd device_config put "${a%/*}" "${a#*/}" "$b" >/dev/null 2>&1
+          fi
+        fi
+        ;;
+      IDLE)
+        case "$a" in
+          sys) cmd deviceidle sys-whitelist +"$b" >/dev/null 2>&1 ;;
+          exc) cmd deviceidle except-idle-whitelist +"$b" >/dev/null 2>&1 ;;
+          usr) cmd deviceidle whitelist +"$b" >/dev/null 2>&1 ;;
+        esac
+        ;;
+    esac
+  done < "$STATE"
+  rm -f "$STATE"
+fi
 if [ -f $INFO ]; then
   while read LINE; do
     if [ "$(echo -n $LINE | tail -c 1)" == "~" ]; then
@@ -16,9 +96,4 @@ if [ -f $INFO ]; then
   done < $INFO
   rm -f $INFO
 fi
-for pkg in com.google.android.gms/.ads.AdRequestBrokerService com.google.android.gms/.ads.measurement.GmpConversionTrackingBrokerService com.google.android.gms/.ads.social.GcmSchedulerWakeupService com.google.android.gms/.ads.identifier.service.AdvertisingIdNotificationService com.google.android.gms/.ads.identifier.service.AdvertisingIdService com.google.android.gms/.ads.jams.NegotiationService com.google.android.gms/.ads.cache.CacheBrokerService com.google.android.gms/.adid.service.AdIdProviderService com.google.android.gms/.adsidentity.service.AdServicesExtDataStorageService com.google.android.gms/.adsidentity.settings.AdsIdentitySettingsActivity com.google.android.gms/.analytics.AnalyticsTaskService com.google.android.gms/.analytics.internal.PlayLogReportingService com.google.android.gms/.analytics.AnalyticsReceiver com.google.android.gms/.analytics.service.AnalyticsService com.google.android.gms/.common.stats.net.contentprovider.NetworkUsageContentProvider com.google.android.gms/.common.stats.GmsCoreStatsService com.google.android.gms/.common.stats.StatsUploadService com.google.android.gms/.stats.PlatformStatsCollectorService com.google.android.gms/.stats.eastworld.EastworldService com.google.android.gms/.westworld.WestworldService com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService com.google.android.gms/.clearcut.uploader.QosUpdaterService com.google.android.gms/.measurement.service.MeasurementBrokerService com.google.android.gms/.measurement.PackageMeasurementService com.google.android.gms/.measurement.PackageMeasurementReceiver com.google.android.gms/.measurement.PackageMeasurementTaskService com.google.android.gms/.feedback.OfflineReportSendTaskService com.google.android.gms/.feedback.FeedbackAsyncService com.google.android.gms/.nearby.exposurenotification.WakeUpService com.google.android.gms/.personalsafety.service.SndDetectionService com.oplus.olc com.oplus.logkit com.oplus.engineernetwork com.oplus.onetrace com.oplus.postmanservice com.oplus.qualityprotect com.oplus.healthservice com.oplus.crashbox com.oplus.locationproxy com.oplus.statistics.rom com.oplus.metis com.oplus.lfeh com.oplus.vdc com.heytap.htms com.heytap.mcs com.heytap.pictorial; do
-  su -c "pm enable $pkg" >/dev/null 2>&1
-done
 rm "$0"
-
-

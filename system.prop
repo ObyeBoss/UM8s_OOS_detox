@@ -1,14 +1,47 @@
 #
-debug.oplus.labmode_sys_ostats_trigger_trace=0
-debug.oplus.labmode_data_ostats_continuous_trace=0
-debug.ostats.bds.enable=0
-debug.trace_size_limit_enable=true
-debug.sf.oplus_display_trace.enable=0
+# Disable eBPF profiler
+ro.oplus.cvt.manager=0
+sys.oplus.cvt.manager=0
+sys.oplus.cvt.enable=0
+# Disable OLC logger
 sys.olc.service.on=false
-sys.oplus.voldraise2olc=false
+# Wifi logging
 ro.oplus.minidump.kernel.log.support=false
 ro.oplus.wifi.minidump.enable.state=0
-ro.logd.flowctrl.method=0
-ro.logd.flowctrl.on=0
-sys.wifitracing.started=0
-sys.trace.traced_started=0
+sys.oplus.wifi.dump.enable=0
+sys.oplus.wifi.dump.mode=0
+sys.oplus.wifi.dump.needupload=0
+sys.oplus.wifi.connect.firmware_log=0
+sys.oplus.wifi.connect.tcpdump_log=0
+sys.oplus.wifi.power.logcollect=0
+sys.oplus.wifi.trace=0
+sys.oplus.wifi.dumpselfcure=0
+sys.oplus.wifi.dumpowm=0
+sys.oplus.wifi.connect.prdebug=0
+# Framework debug traces
+debug.oplus.systrace_enhance=0
+debug.oplus.cont_systrace=0
+debug.animation.info.statsd.log=0
+# OSense low-memory diagnostic snapshot logs
+sys.osense.critical_lowmem_log_osense=false
+sys.osense.critical_lowmem_log_hans=false
+sys.osense.critical_lowmem_log_svelte=false
+sys.osense.critical_lowmem_log_memcg=false
+sys.osense.critical_lowmem_log_lru=false
+sys.osense.critical_lowmem_log_pss=false
+sys.osense.critical_lowmem_log_meminfo=false
+# Misc
+vendor.audio.args.enable.debug.logs=0
+vendor.audio.args.enable.verbose.logs=0
+vendor.audio.gpr.enable.packet.logs=0
+vendor.audio.gef.enable.traces=0
+vendor.debug.trace.perf=0
+vendor.debug.trace.power=0
+vendor.fastrpc.debug.trace=0
+vendor.fastrpc.debug.systrace=0
+vendor.swvdec.log.level=0
+debug.sf.oplus_display_trace.enable=0
+vendor.gpsdbglog.enable=0
+debug.oiface.trace.switch=0
+sys.oplus.oiface.debuggable=0
+debug.gameopt.npu.qnn.log=0

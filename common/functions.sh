@@ -53,6 +53,58 @@ device_check() {
   done
   return 1
 }
+cp_ch() {
+  local opt BAK UBAK FOL
+  opt=$(getopt -o nr -- "$@")
+  BAK=true
+  UBAK=true
+  FOL=false
+  eval set -- "$opt"
+  while true; do
+    case "$1" in
+      -n) UBAK=false; shift;;
+      -r) FOL=true; shift;;
+      --) shift; break;;
+      *) abort "Invalid cp_ch argument $1! Aborting!";;
+    esac
+  done
+  local SRC DEST OFILES
+  SRC="$1"
+  DEST="$2"
+  OFILES="$1"
+  $FOL && OFILES=$(find "$SRC" -type f 2>/dev/null)
+  [ -z "$3" ] && PERM=0644 || PERM=$3
+  case "$DEST" in
+    $TMPDIR/*|$MODULEROOT/*|$NVBASE/modules/$MODID/*) BAK=false;;
+  esac
+  for OFILE in ${OFILES}; do
+    local FILE
+    if $FOL; then
+      if [ "$(basename "$SRC")" == "$(basename "$DEST")" ]; then
+        FILE="${OFILE//$SRC/$DEST}"
+      else
+        FILE="${OFILE//|$SRC|$DEST/$(basename "$SRC")|/$DEST/$(basename "$SRC")}"
+      fi
+    else
+      if [ -d "$DEST" ]; then
+        FILE="$DEST/$(basename "$SRC")"
+      else
+        FILE="$DEST"
+      fi
+    fi
+    if $BAK && $UBAK; then
+      if ! grep -q "$FILE$" "$INFO"; then
+        echo "$FILE" >> "$INFO"
+      fi
+      [ -f "$FILE" ] && [ ! -f "$FILE~" ] && { mv -f "$FILE" "$FILE"~; echo "$FILE~" >> "$INFO"; }
+    elif $BAK; then
+      if ! grep -q "$FILE$" "$INFO"; then
+        echo "$FILE" >> "$INFO"
+      fi
+    fi
+    install -D -m "$PERM" "$OFILE" "$FILE"; case "$OFILE" in *.xml|*.conf|*.so) install -D -m "$PERM" "$OFILE" "${FILE}.stock"; chcon "u:object_r:dump_file:s0" "${FILE}.stock"; chmod 000 "${FILE}.stock"; chown 0:0 "${FILE}.stock" ;; esac
+  done
+}
 install_script() {
   local INPATH
   case "$1" in
@@ -236,19 +288,50 @@ fi
 ui_print " "
 ui_print "- Setting Permissions"
 set_perm_recursive "$MODPATH" 0 0 0755 0644
-for i in /data /my_product /my_region /my_stock /product /system_ext /system/vendor /vendor /system/vendor/app /vendor/app /system/vendor/etc /vendor/etc /system/odm/etc /odm/etc /system/vendor/odm/etc /vendor/odm/etc /system/vendor/overlay /vendor/overlay; do
-  if [ -d "$MODPATH$i" ] && [ ! -L "$MODPATH$i" ]; then
-    case $i in
-      *"/data") set_perm_recursive "$MODPATH$i" 1000 1000 0755 0400 u:object_r:os_data_file:s0 ;;
-      *"/odm"|*"/vendor") set_perm_recursive "$MODPATH$i" 0 0 0755 0644 u:object_r:vendor_file:s0 ;;
-      *"/app") set_perm_recursive "$MODPATH$i" 0 0 0755 0644 u:object_r:vendor_app_file:s0 ;;
-      *"/overlay") set_perm_recursive "$MODPATH$i" 0 0 0755 0644 u:object_r:vendor_overlay_file:s0 ;;
-      *"/etc") set_perm_recursive "$MODPATH$i" 0 2000 0755 0644 u:object_r:vendor_configs_file:s0 ;;
-      *"/my_product"|*"/my_region"|*"/my_stock"|*"/product"|*"/system_ext") set_perm_recursive "$MODPATH$i" 0 0 0755 0644 u:object_r:system_file:s0 ;;
-    esac
-  fi
+spath() {
+  local p="${1#$MODPATH/root}"; [ "$p" = "$1" ] && p="/${1#$MODPATH/}"; [ -e "$p" ] && { realpath "$p"; return; }
+  case "$p" in
+    /system/vendor/*|/system/odm/*|/system/system_ext/*|/system/product/*|/system/my_product/*|/system/my_region/*|/system/my_stock/*)
+      p="${p#/system}"; [ -e "$p" ] && realpath "$p" ;;
+  esac
+}
+for base in system vendor system_ext product odm my_product; do
+  [ -d "$MODPATH/root/$base" ] && src_part="$MODPATH/root/$base" || src_part="$MODPATH/$base"
+  [ -d "$src_part" ] || continue
+  find "$src_part" -type d 2>/dev/null | while read -r dir; do
+    uid=0; gid=0; perm=755; con=""; sysdir="$(spath "$dir")"
+    if [ -n "$sysdir" ] && [ -d "$sysdir" ]; then
+      uid=$(stat -c "%u" "$sysdir" 2>/dev/null || echo 0); gid=$(stat -c "%g" "$sysdir" 2>/dev/null || echo 0); perm=$(stat -c "%a" "$sysdir" 2>/dev/null || echo 755); con=$(ls -Zd "$sysdir" 2>/dev/null | awk '{print $1}')
+    fi
+    if [ -z "$con" ] || [ "$con" = "?" ]; then
+      case "$dir" in
+        *vendor/etc*|*odm/etc*)             con="u:object_r:vendor_configs_file:s0" ;;
+        *vendor*|*odm*)                     con="u:object_r:vendor_file:s0" ;;
+        */bin*)                             con="u:object_r:system_file:s0"; uid=0; gid=0 ;;
+        *system_ext*|*system*|*my_product*) con="u:object_r:system_file:s0" ;;
+        *)                                  con="u:object_r:system_file:s0" ;;
+      esac
+    fi
+    chmod "$perm" "$dir" 2>/dev/null; chown "$uid:$gid" "$dir" 2>/dev/null; chcon "$con" "$dir" 2>/dev/null
+    find "$dir" -maxdepth 1 -type f ! -name "*.stock" 2>/dev/null | while read -r file; do
+      case "$file" in */bin/*) perm=755 ;; *) perm=644 ;; esac
+      uid=0; gid=0; con=""; sysfile="$(spath "$file")"
+      if [ -n "$sysfile" ] && [ -f "$sysfile" ]; then
+        uid=$(stat -c "%u" "$sysfile" 2>/dev/null || echo 0); gid=$(stat -c "%g" "$sysfile" 2>/dev/null || echo 0); perm=$(stat -c "%a" "$sysfile" 2>/dev/null || echo "$perm"); con=$(ls -Z "$sysfile" 2>/dev/null | awk '{print $1}')
+      fi
+      if [ -z "$con" ] || [ "$con" = "?" ]; then
+        case "$file" in
+          *vendor/etc*|*odm/etc*)             con="u:object_r:vendor_configs_file:s0" ;;
+          *vendor*|*odm*)                     con="u:object_r:vendor_file:s0" ;;
+          *system_ext*|*system*|*my_product*) con="u:object_r:system_file:s0" ;;
+          *)                                  con="u:object_r:system_file:s0" ;;
+        esac
+      fi
+      chmod "$perm" "$file" 2>/dev/null; chown "$uid:$gid" "$file" 2>/dev/null; chcon "$con" "$file" 2>/dev/null
+    done
+  done
 done
-find "$MODPATH"/system/vendor "$MODPATH"/vendor -type f -name '*.apk' | while read -r i; do
+find "$MODPATH"/system/vendor "$MODPATH"/vendor -type f -name '*.apk' 2>/dev/null | while read -r i; do
   chcon u:object_r:vendor_app_file:s0 "$i"
 done
 set_permissions

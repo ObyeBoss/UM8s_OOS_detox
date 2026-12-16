@@ -1,5 +1,5 @@
 <filter-conf>
-<version>20210611</version>
+<version>20210612</version>
 <isOpen>1</isOpen>
 <filter-name>sys_startupmanager_config_list</filter-name>
 <!--  start  -->
@@ -205,7 +205,7 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <!--  activityInterceptSwitch  -->
 <activityInterceptSwitch>true</activityInterceptSwitch>
 <!--  browserInterceptUpdateSwitch  -->
-<browserInterceptUploadSwitch>true</browserInterceptUploadSwitch>
+<browserInterceptUploadSwitch>false</browserInterceptUploadSwitch>
 <!--  activityCallerWhitePkg  -->
 <activityCallerWhitePkg>com.tencent.qidian</activityCallerWhitePkg>
 <activityCallerWhitePkg>com.leixun.nvshen</activityCallerWhitePkg>
@@ -234,8 +234,6 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <activityCallerWhitePkg>co.runner.app</activityCallerWhitePkg>
 <activityCallerWhitePkg>com.codoon.gps</activityCallerWhitePkg>
 <activityCallerWhitePkg>com.newgame.padtool</activityCallerWhitePkg>
-<activityCallerWhitePkg>org.telegram.messenger</activityCallerWhitePkg>
-<activityCallerWhitePkg>org.thunderdog.challegram</activityCallerWhitePkg>
 <!--  add for cts gts google  -->
 <activityCallerWhitePkg>android.accounts.cts</activityCallerWhitePkg>
 <activityCallerWhitePkg>com.android.opengl.cts</activityCallerWhitePkg>
@@ -298,7 +296,6 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <activityCalledWhitePkg>com.tencent.mm</activityCalledWhitePkg>
 <activityCalledWhitePkg>com.eg.android.AlipayGphone</activityCalledWhitePkg>
 <activityCalledWhitePkg>com.tencent.tim</activityCalledWhitePkg>
-<activityCalledWhitePkg>org.thunderdog.challegram</activityCalledWhitePkg>
 
 <!--  activityCalledWhiteCpn  -->
 <activityCalledWhiteCpn>com.tencent.midas.proxyactivity.APMidasPayProxyActivity</activityCalledWhiteCpn>
@@ -324,7 +321,6 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <activityCalledWhiteCpn>com.vivo.sdkplugin.core.compunctions.activity.UnionActivity</activityCalledWhiteCpn><!--bug1961312-->
 <activityCalledWhiteCpn>com.ysepay.mobileportal.activity.MainTabActivity</activityCalledWhiteCpn><!--bug2160533-->
 <activityCalledWhiteCpn>com.yf.smart.weloopx.module.device.activity.TipActivity</activityCalledWhiteCpn><!--bug2512982-->
-<activityCalledWhiteCpn>org.thunderdog.challegram.MainActivity</activityCalledWhiteCpn>
 
 <!--  notifyWhitePkg  -->
 <notifyWhitePkg>com.garmin.android.apps.connectmobile</notifyWhitePkg><!--bug2609829-->
@@ -342,7 +338,6 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <activityCalledKey>schedule</activityCalledKey>
 <activityCalledKey>remind</activityCalledKey>
 <activityCalledKey>com.tencent.mtt.external.reader.thirdcall</activityCalledKey>
-<activityCalledKey>org.thunderdog.challegram.MainActivity</activityCalledKey>
 <!--  blackguardActivity  -->
 <blackguardActivity>com.richinfo.system.main.TransparentActivity</blackguardActivity>
 <blackguardActivity>com.lantern.pseudo.charging.app.PseudoChargingActivity</blackguardActivity>
@@ -844,8 +839,8 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <gamePayUrlKey>pay</gamePayUrlKey>
 
 <!-- caller white list for app restricted in background -->
-<!-- <serviceCallerPkgAction callerPkg="com.coloros.mcs" action="com.coloros.mcs.action.RECEIVE_MCS_MESSAGE" mask="011" />
-<serviceCallerPkgAction callerPkg="com.heytap.mcs" action="com.heytap.mcs.action.RECEIVE_MCS_MESSAGE" mask="011" /> -->
+<serviceCallerPkgAction callerPkg="com.coloros.mcs" action="com.coloros.mcs.action.RECEIVE_MCS_MESSAGE" mask="011" />
+<serviceCallerPkgAction callerPkg="com.heytap.mcs" action="com.heytap.mcs.action.RECEIVE_MCS_MESSAGE" mask="011" />
 <serviceCallerPkgAction callerPkg="com.oplus.ocar" action="android.media.browse.MediaBrowserService" mask="100" />
 <serviceCallerPkgAction callerPkg="com.coloros.backuprestore" action="com.coloros.br.service" mask="100" />
 <serviceCallerPkgAction callerPkg="com.coloros.backuprestore" action="com.heytap.br.service" mask="100" />
@@ -961,8 +956,6 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <shortDelayApp>com.coloros.providers.fileinfo</shortDelayApp>
 <shortDelayApp>com.ted.number</shortDelayApp>
 <shortDelayApp>com.nearme.gamecenter</shortDelayApp>
-<shortDelayApp>org.thunderdog.challegram</shortDelayApp>
-<shortDelayApp>org.telegram.messenger</shortDelayApp>
 <!-- R new add-->
 <shortDelayApp>com.android.packageinstaller</shortDelayApp>
 
@@ -991,7 +984,7 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <restartServiceWhite>com.coloros.alarmclock</restartServiceWhite>
 <restartServiceWhite>com.oplus.sauhelper</restartServiceWhite>
 <restartServiceWhite>com.tencent.soter.soterserver</restartServiceWhite>
-<restartServiceWhite>com.oplus.engineermode</restartServiceWhite>
+<!-- <restartServiceWhite>com.oplus.engineermode</restartServiceWhite> -->
 <!-- <restartServiceWhite>com.oplus.engineernetwork</restartServiceWhite> -->
 <restartServiceWhite>com.oppo.daydreamvideo</restartServiceWhite>
 <restartServiceWhite>com.market.heydemo</restartServiceWhite>
@@ -1014,7 +1007,7 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <sp pkg="com.coloros.wirelesssettings" mask="1000"/>
 <sp pkg="com.oplus.wirelesssettings" mask="1000"/>
 <sp pkg="com.heytap.pictorial" mask="1000"/>
-<!-- <sp pkg="com.coloros.healthcheck" mask="1000"/> -->
+<sp pkg="com.coloros.healthcheck" mask="1000"/>
 <sp pkg="com.coloros.providers.downloads.ui" mask="1000"/>
 <sp pkg="com.oplus.providers.downloads.ui" mask="1000"/>
 <sp pkg="com.coloros.blacklist" mask="1000"/>
@@ -1038,8 +1031,8 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <sp pkg="com.coloros.mapcom.frame" mask="1000"/>
 <sp pkg="com.coloros.childrenspace" mask="1000"/>
 <sp pkg="com.coloros.remoteguardservice" mask="1000"/>
-<!-- <sp pkg="com.oppo.lfeh" mask="1000"/>
-<sp pkg="com.oplus.lfeh" mask="1000"/> -->
+<sp pkg="com.oppo.lfeh" mask="1000"/>
+<sp pkg="com.oplus.lfeh" mask="1000"/>
 <sp pkg="com.coloros.thirdsupport" mask="1000"/>
 <sp pkg="com.coloros.smartdrive" mask="1000"/>
 <sp pkg="com.coloros.translate.engine" mask="1000"/>
@@ -1089,10 +1082,11 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <bootpressue_core>com.potintest.systestp</bootpressue_core>
 <bootpressue_core>com.potintest.systestlow</bootpressue_core>
 
-<!-- <SPSWhiteAction>com.coloros.mcs.action.RECEIVE_MCS_MESSAGE</SPSWhiteAction>
-<SPSWhiteAction>com.heytap.mcs.action.RECEIVE_MCS_MESSAGE</SPSWhiteAction> -->
+<SPSWhiteAction>com.coloros.mcs.action.RECEIVE_MCS_MESSAGE</SPSWhiteAction>
+<SPSWhiteAction>com.heytap.mcs.action.RECEIVE_MCS_MESSAGE</SPSWhiteAction>
 <SPSWhiteAction>oppo.intent.action.ROM_UPDATE_CONFIG_SUCCESS</SPSWhiteAction>
 <SPSWhiteAction>oplus.intent.action.ROM_UPDATE_CONFIG_SUCCESS</SPSWhiteAction>
+<SPSWhiteAction>android.intent.action.MEDIA_BUTTON</SPSWhiteAction>
 
 <providerCallerPkg>com.coloros.assistantscreen</providerCallerPkg>
 
