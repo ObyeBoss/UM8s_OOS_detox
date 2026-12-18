@@ -1,7 +1,6 @@
 id=um8s_op13_detox
 name=UM8s OP13 OOS/COS Detox
-version=2.32
-versionCode=232
+version=2.46
+versionCode=246
 author=UltraM8
 description=OP13 OOS/COS 16/17 optimization
-updateJson=

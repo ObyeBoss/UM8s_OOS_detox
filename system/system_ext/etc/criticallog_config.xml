@@ -1,0 +1,418 @@
+<?xml version='1.0' encoding='utf-8'?>
+<filter-conf>
+    <version>20180224</version>
+    <isOpen>1</isOpen>
+    <falling_monitor_switch>true</falling_monitor_switch>
+    <filter-name>criticallog_config</filter-name>
+
+    <AddToCritical state="false" />
+    <AddToDropBox state="false" />
+    <MiniDump state="false" />
+    <!-- ZhangFei@BSP.KERNEL.STABILITY, 2020/04/17, Add for shutdown detect. OPLUS_FEATURE_SHUTDOWN_DETECT-->
+    <Shutdown main_on="1" timeout_val="0x5AFF"/>
+    <!-- Yongqiang.Du@ANDROID.Stability.Crash.0, 2022/08/08, Add for shutdown reason recorder-->
+    <ShutdownReason main_on="1"/>
+    <!-- Baixue.Xie@BSP.KERNEL.Stability, 2024/02/26, add for minidump vcpu stack-->
+    <MinidumpVcpuStack main_on="0"/>
+    <!-- Nick.Chen@Kernel.IPC, 2023/11/01, Add for binder async -->
+    <BinderAsync main_on="1"/>
+    <!-- WangYang@Kernel.Stability, 2024/02/02, Add for dvfsc switch -->
+    <DvfscSwitch main_on="0"/>
+    <!-- Oliver.Qian@DFX, 2024/04/11, Add for FULLDUMP_BACK2.0 -->
+    <Ordump main_on="0" shrinkdump="0"/>
+    <!-- Yang.Wang@Kernel.Stability, 2024/06/03, Add for minidump RUS -->
+    <MinidumpRus main_on="0"/>
+    <!-- Kun.Hu@TECH.BSP.Stability.PHOENIX_PROJECT, 2019/06/11, Add for phoenix project OPLUS_FEATURE_PHOENIX -->
+    <Phoenix main_on="1" recovery_method="2" reserve_use="321" kernel_time="240" android_time="250"/>
+    <Saupwk saupwk_info="1"/>
+    <!-- YangGang@BSP.KERNEL.STABILITY, 2020/07/17, Add for theia. OPLUS_FEATURE_THEIA-->
+    <black_monitor state="true" timeout="20000" panic="false" log="true"/>
+    <!-- Tongyang.Xu@BSP.KERNEL.Stability, 2026/03/30, add for oplus_kill_bad_proc_update begin-->
+    <KillBadProcEnable main_on="0"/>
+    <KillBadProcConfigRUS>
+        <KillBadProcLoopInterval times="300" />
+        <KillBadProcMTK process_name="/vendor/bin/hw/android.hardware.drm-service.clearkey" threshold="1024"/>
+        <KillBadProcQcom process_name="/vendor/bin/vendor.dpmd" threshold="2048"/>
+    </KillBadProcConfigRUS>
+    <!-- Tongyang.Xu@BSP.KERNEL.Stability, 2026/03/30, add for oplus_kill_bad_proc_update end-->
+    <chg_pwroff>true</chg_pwroff>
+    <LevelConfig>
+        <Level state="low" times="500"/>
+        <Level state="medium" times="1500"/>
+        <Level state="high" times="3000"/>
+    </LevelConfig>
+
+    <TypeLevelConfig>
+    <!-- Android begin -->
+    <Type index="21" level="high" isAddDropbox="false" desc="总重启次数"/>
+    <Type index="22" level="low" isAddDropbox="true" desc="system_server crash"/>
+    <Type index="23" level="low" isAddDropbox="true" desc="modem crash"/>
+    <!--
+    <Type index="24" level="low" isAddDropbox="false" desc="spmi"/>
+    -->
+    <Type index="26" level="low" isAddDropbox="true" desc="卡死system_server 重启"/>
+    <Type index="27" level="low" isAddDropbox="true" desc="卡死手机重启"/>
+    <Type index="37" level="high" isAddDropbox="true" desc="待机电流"/>
+    <Type index="40" level="high" isAddDropbox="false" desc="apk安装失败"/>
+    <Type index="41" level="low" isAddDropbox="true" desc="OTA升级失败"/>
+    <Type index="42" level="low" isAddDropbox="true" desc="未知原因底层重启"/>
+    <Type index="43" level="medium" isAddDropbox="true" desc="输入法不上屏"/>
+    <Type index="44" level="medium" isAddDropbox="true" desc="adsp子系统异常"/>
+    <Type index="45" level="medium" isAddDropbox="true" desc="venus子系统异常"/>
+    <Type index="46" level="medium" isAddDropbox="true" desc="wcn子系统异常"/>
+    <Type index="47" level="medium" isAddDropbox="true" desc="fp_die"/>
+    <Type index="48" level="medium" isAddDropbox="true" desc="fp_reset_byhm"/>
+    <Type index="49" level="medium" isAddDropbox="true" desc="fp_hw_error"/>
+    <Type index="50" level="medium" isAddDropbox="true" desc="wifi扫描耗电"/>
+    <Type index="51" level="medium" isAddDropbox="true" desc="路由器或手机断连频繁耗电"/>
+    <Type index="52" level="medium" isAddDropbox="true" desc="路由器配置致秘钥交互耗电"/>
+    <Type index="53" level="medium" isAddDropbox="true" desc="路由器配置致续租频繁耗电"/>
+    <Type index="54" level="medium" isAddDropbox="true" desc="网络断唤醒手机致耗电"/>
+    <Type index="55" level="medium" isAddDropbox="true" desc="位于无信号地段致耗电"/>
+    <Type index="56" level="medium" isAddDropbox="true" desc="位于无信号交叉地段致耗电"/>
+    <Type index="57" level="medium" isAddDropbox="true" desc="电信卡频繁短信致耗电"/>
+    <Type index="58" level="medium" isAddDropbox="true" desc="后台音乐播放导致待机耗电"/>
+    <Type index="59" level="medium" isAddDropbox="true" desc="后台大量下载导致待机耗电"/>
+    <Type index="60" level="medium" isAddDropbox="true" desc="wifi唤醒频繁导致耗电"/>
+    <Type index="61" level="medium" isAddDropbox="true" desc="modem唤醒频繁导致耗电"/>
+    <Type index="62" level="medium" isAddDropbox="true" desc="alarm唤醒频繁导致耗电"/>
+    <Type index="63" level="medium" isAddDropbox="true" desc="硬件或子系统耗电"/>
+    <Type index="64" level="medium" isAddDropbox="true" desc="其他耗电"/>
+    <Type index="70" level="high" isAddDropbox="false" desc="电池检测错误码"/>
+    <Type index="71" level="high" isAddDropbox="false" desc="电池检测停止充电标志"/>
+    <Type index="72" level="high" isAddDropbox="false" desc="电池检测电池循环次数"/>
+    <Type index="73" level="high" isAddDropbox="false" desc="电池检测错误码1"/>
+    <Type index="80" level="high" isAddDropbox="true" desc="摄像头升降次数"/>
+    <Type index="81" level="high" isAddDropbox="true" desc="摄像头上升超时次数"/>
+    <Type index="82" level="high" isAddDropbox="true" desc="摄像头下降超时次数"/>
+    <Type index="83" level="high" isAddDropbox="true" desc="摄像头卡主超时次数"/>
+    <Type index="99" level="low" isAddDropbox="true" desc="滑块卡住次数"/>
+    <Type index="100" level="medium" isAddDropbox="true" desc="电话本生活tab消失"/>
+    <Type index="101" level="low" isAddDropbox="true" desc="packagesXml文件异常"/>
+    <Type index="110" level="low" isAddDropbox="true" desc="ocperror"/>
+    <Type index="120" level="low" isAddDropbox="true" desc="HWT"/>
+    <Type index="121" level="low" isAddDropbox="true" desc="Hardware Reboot"/>
+    <Type index="122" level="low" isAddDropbox="true" desc="HANG"/>
+    <!-- Android end -->
+
+    <!-- Multimedia begin -->
+    <Type index="200" level="medium" isAddDropbox="true" desc="声音异常：声音卡顿"/>
+    <Type index="201" level="medium" isAddDropbox="true" desc="音视频录制异常：视频录制失败"/>
+    <Type index="202" level="medium" isAddDropbox="false" desc="音视频录制异常：声音录制失败"/>
+    <Type index="205" level="medium" isAddDropbox="true" desc="声音异常：视频卡顿"/>
+    <Type index="206" level="medium" isAddDropbox="true" desc="声音异常：AudioTrack创建失败"/>
+    <Type index="281" level="low" isAddDropbox="true" desc="setmode 守护生效"/>
+    <Type index="282" level="low" isAddDropbox="true" desc="音量调整类型 守护生效"/>
+    <Type index="283" level="low" isAddDropbox="true" desc="禁止操作speaker 守护生效"/>
+    <Type index="284" level="low" isAddDropbox="true" desc="录音通路占用提示 守护生效"/>
+    <Type index="285" level="low" isAddDropbox="true" desc="检测到音频系统流类型引用异常"/>
+    <Type index="286" level="low" isAddDropbox="true" desc="来电第3方声音异常输出"/>
+    <Type index="287" level="low" isAddDropbox="true" desc="挂断电话后第3方声音异常输出"/>
+    <Type index="288" level="low" isAddDropbox="true" desc="音频系统资源被第3方耗尽导致无声"/>
+    <Type index="300" level="low" isAddDropbox="true" desc="声音异常：声卡注册失败"/>
+    <Type index="301" level="low" isAddDropbox="true" desc="声音异常：ADSP加载失败"/>
+    <Type index="302" level="low" isAddDropbox="true" desc="声音异常：智能功放校准失败"/>
+    <Type index="305" level="high" isAddDropbox="true" desc="显示异常：驱动帧同步异常"/>
+    <Type index="306" level="high" isAddDropbox="true" desc="显示异常：静电检测异常"/>
+    <Type index="307" level="medium" isAddDropbox="true" desc="显示异常：GPU驱动异常"/>
+    <Type index="308" level="medium" isAddDropbox="false" desc="显示异常：内存映射出错"/>
+    <Type index="309" level="high" isAddDropbox="true" desc="显示异常：GPU跟MDSS同步异常"/>
+    <Type index="310" level="low" isAddDropbox="true" desc="显示异常：背光初始化异常"/>
+    <Type index="311" level="low" isAddDropbox="true" desc="声音异常：ADSP时钟打开失败"/>
+    <Type index="312" level="low" isAddDropbox="true" desc="声音异常：耳机i2c通信异常"/>
+    <Type index="313" level="low" isAddDropbox="true" desc="定屏: 重启系统"/>
+    <Type index="314" level="low" isAddDropbox="true" desc="定屏: 重启系统"/>
+    <Type index="315" level="low" isAddDropbox="true" desc="定屏：统计"/>
+    <Type index="316" level="low" isAddDropbox="true" desc="黑屏: 重启应用程序"/>
+    <Type index="317" level="low" isAddDropbox="true" desc="黑屏: 重启系统"/>
+    <Type index="318" level="low" isAddDropbox="true" desc="黑屏: 无网络"/>
+    <!-- Multimedia end -->
+
+    <!-- kernel begin -->
+    <Type index="600" level="medium" isAddDropbox="true" desc="kernel panic"/>
+    <Type index="601" level="medium" isAddDropbox="true" desc="用快充充电并玩游戏或大型应用"/>
+    <Type index="602" level="medium" isAddDropbox="true" desc="边充电边玩游戏或大型应用"/>
+    <Type index="603" level="medium" isAddDropbox="true" desc="大型游戏或应用致使cpu负载很大"/>
+    <Type index="604" level="high" isAddDropbox="false" desc="其它未知原因"/>
+    <Type index="605" level="medium" isAddDropbox="true" desc="充电并摄像或拍照导致发热"/>
+    <Type index="606" level="medium" isAddDropbox="true" desc="摄像或拍照导致发热"/>
+    <Type index="621" level="medium" isAddDropbox="true" desc="充电异常或者负载过大导致充电电流持续偏小"/>
+    <Type index="622" level="medium" isAddDropbox="true" desc="提示充电异常停止充电"/>
+    <Type index="623" level="medium" isAddDropbox="true" desc="闪充通信出现异常无法正常闪充"/>
+    <Type index="625" level="high" isAddDropbox="false" desc="插充电器"/>
+    <Type index="626" level="high" isAddDropbox="false" desc="拔充电器"/>
+    <Type index="700" level="high" isAddDropbox="false" desc="RTC"/>
+    <Type index="701" level="high" isAddDropbox="false" desc="RTC upload"/>
+    <!--Yajie.chen@Tech.BSP.Sensor.performance,Add for slpi crash monitor,2019/10/18-->
+    <Type index="710" level="high" isAddDropbox="true" desc="SLPI crash monitor"/>
+
+    <!-- kernel end -->
+
+    <!-- connectivity begin -->
+    <Type index="800" level="high" isAddDropbox="true" desc="WiFi连接接失败"/>
+    <Type index="803" level="low" isAddDropbox="true" desc="WLAN打开失败，驱动加载所需符号表与本地符号表不匹配"/>
+    <Type index="804" level="low" isAddDropbox="true" desc="WLAN打开失败，芯片异常"/>
+    <!-- connectivity end -->
+    <!-- network begin -->
+    <Type index="401" level="medium" isAddDropbox="true" desc="MO失败未接通"/>
+    <Type index="402" level="medium" isAddDropbox="true" desc="MT失败_RACH FAIL"/>
+    <Type index="408" level="low" isAddDropbox="true" desc="MT失败_RLF"/>
+    <Type index="409" level="low" isAddDropbox="true" desc="MT失败_PCH FAIL"/>
+    <Type index="410" level="medium" isAddDropbox="true" desc="MT失败_CSFB FAIL"/>
+    <Type index="411" level="low" isAddDropbox="true" desc="MTMO失败_CSFB REJECT"/>
+    <Type index="412" level="medium" isAddDropbox="true" desc="MT失败_RRC"/>
+    <Type index="423" level="low" isAddDropbox="true" desc="滑动接不了电话/挂不断电话"/>
+    <Type index="424" level="medium" isAddDropbox="true" desc="来电显示未知"/>
+    <Type index="426" level="medium" isAddDropbox="true" desc="收到paging后未接通MT失败"/>
+    <Type index="427" level="low" isAddDropbox="true" desc="网络异常挂断电话_DISC"/>
+    <Type index="403" level="medium" isAddDropbox="true" desc="无4G服务_(RAW)AS FAIL"/>
+    <Type index="404" level="medium" isAddDropbox="true" desc="待机无服务_23G REJ"/>
+    <Type index="413" level="medium" isAddDropbox="true" desc="无4G服务_REJ"/>
+    <Type index="414" level="medium" isAddDropbox="true" desc="无4G服务_(CM delay)AS FAIL"/>
+    <Type index="415" level="medium" isAddDropbox="true" desc="待机无服务_23G AUTHEN REJ"/>
+    <Type index="416" level="medium" isAddDropbox="true" desc="待机无服务_23G AS FAIL"/>
+    <Type index="417" level="medium" isAddDropbox="true" desc="待机无服务_GSM_T3126_EXPIRED"/>
+    <Type index="418" level="medium" isAddDropbox="true" desc="MCFG_ICCID_FAILED"/>
+    <Type index="419" level="medium" isAddDropbox="true" desc="无4G服务_AUTHEN REJ"/>
+    <Type index="420" level="high" isAddDropbox="true" desc="无数据图标"/>
+    <Type index="421" level="medium" isAddDropbox="true" desc="无数据图标"/>
+    <Type index="425" level="high" isAddDropbox="true" desc="无法上网/数据下行箭头不亮"/>
+    <Type index="422" level="low" isAddDropbox="true" desc="掉卡"/>
+    <Type index="407" level="low" isAddDropbox="true" desc="硬件损坏"/>
+    <Type index="428" level="high" isAddDropbox="true" desc="伪基站"/>
+    <Type index="429" level="high" isAddDropbox="true" desc="只有伪基站，没有正常基站存在"/>
+    <Type index="430" level="low" isAddDropbox="true" desc="射频前端器件异常"/>
+    <Type index="431" level="medium" isAddDropbox="true" desc="掉话"/>
+    <Type index="432" level="high" isAddDropbox="true" desc="注册请求RAT"/>
+    <Type index="433" level="high" isAddDropbox="true" desc="注册请求MCC"/>
+    <Type index="434" level="high" isAddDropbox="true" desc="注册请求MNC"/>
+    <Type index="435" level="high" isAddDropbox="true" desc="注册成功"/>
+    <Type index="440" level="high" isAddDropbox="true" desc="BNB_Update开始"/>
+    <Type index="441" level="high" isAddDropbox="true" desc="BNB_Update成功"/>
+    <Type index="442" level="high" isAddDropbox="true" desc="BNB_Update失败"/>
+    <Type index="443" level="high" isAddDropbox="true" desc="游戏延迟"/>
+    <Type index="444" level="high" isAddDropbox="true" desc="信号统计"/>
+    <Type index="453" level="high" isAddDropbox="true" desc="无4G服务_integrity FAIL"/>
+    <Type index="445" level="high" isAddDropbox="true" desc="无4G服务_网络重定向到23G"/>
+    <Type index="446" level="high" isAddDropbox="true" desc="无4G服务_主卡网络模式关闭了4G"/>
+    <Type index="447" level="high" isAddDropbox="true" desc="4G forbidden tai opt"/>
+    <Type index="448" level="high" isAddDropbox="true" desc="4G bar fake or bad cell"/>
+    <Type index="449" level="high" isAddDropbox="true" desc="4G backoff plmn"/>
+    <Type index="450" level="high" isAddDropbox="true" desc="4G reg failed five times "/>
+    <Type index="451" level="high" isAddDropbox="true" desc="4G reg success after reject"/>
+    <Type index="452" level="high" isAddDropbox="true" desc="界面显示无服务"/>
+    <Type index="456" level="high" isAddDropbox="true" desc="功耗-搜网"/>
+    <Type index="458" level="high" isAddDropbox="true" desc="LTE数据业务被限速"/>
+    <Type index="459" level="high" isAddDropbox="true" desc="卡欠费"/>
+    <Type index="460" level="high" isAddDropbox="true" desc="cm serv rej"/>
+    <Type index="461" level="high" isAddDropbox="true" desc="1x注册MAP失败"/>
+    <Type index="462" level="high" isAddDropbox="true" desc="XO频偏"/>
+    <Type index="463" level="high" isAddDropbox="true" desc="4G的PA器件疑似损坏"/>
+    <Type index="464" level="high" isAddDropbox="true" desc="SRVCC切换成功"/>
+    <Type index="465" level="high" isAddDropbox="true" desc="SRVCC切换失败"/>
+    <Type index="466" level="high" isAddDropbox="true" desc="SRVCC切换取消"/>
+    <Type index="467" level="high" isAddDropbox="true" desc="SRVCC切换掉话"/>
+    <Type index="468" level="high" isAddDropbox="true" desc="VOLTE CALL挂断异常"/>
+    <Type index="469" level="high" isAddDropbox="true" desc="VOLTE MO CALL DROP"/>
+    <Type index="470" level="high" isAddDropbox="true" desc="VOLTE MT CALL DROP"/>
+    <!-- ifdef FEATURE_MTK_NW_AC_BAR_OPT -->
+    <!-- YangXingsui@NETWORK.REG.P00054569, 2020/05/03, Add for AC Bar and SSAC Bar optimizatio -->
+    <Type index="476" level="high" isAddDropbox="true" desc="NW_AC_BAR_SSAC_BAR"/>
+    <!-- endif FEATURE_MTK_NW_AC_BAR_OPT -->
+    <!-- ifdef OPLUS_FEATURE_NWCOMPONENT_RADAR -->
+    <!-- YangXingsui@NETWORK.REG.12105, 2020/10/09, Add for network components radar -->
+    <Type index="477" level="high" isAddDropbox="true" desc="network_component_radar"/>
+    <!-- endif OPLUS_FEATURE_NWCOMPONENT_RADAR -->
+    <!-- ifdef VENDOR_EDIT -->
+    <!-- ZhuangYunteng@NETWORK.REG.7403,for keylog,2019/07/09 -->
+    <Type index="479" level="high" isAddDropbox="true" desc="endc_pwr_opt"/>
+    <!-- endif VENDOR_EDIT -->
+    <Type index="471" level="high" isAddDropbox="true" desc="VOLTE CALL NORMAL"/>
+    <Type index="480" level="high" isAddDropbox="true" desc="MO 接通后掉话"/>
+    <Type index="481" level="high" isAddDropbox="true" desc="MT 接通后掉话"/>
+    <Type index="482" level="high" isAddDropbox="true" desc="MOMT成功失败次数"/>
+    <!-- ifdef VENDOR_EDIT -->
+    <!-- ZhuangYunteng@NETWORK.REG.1601333,2018/12/20 -->
+    <Type index="483" level="high" isAddDropbox="true" desc="screen_on_nw_srch"/>
+    <Type index="484" level="high" isAddDropbox="true" desc="screen_on_trigger_nw_srch"/>
+    <!-- endif VENDOR_EDIT -->
+
+    <Type index="485" level="high" isAddDropbox="true" desc="开启关闭飞行模式次数"/>
+    <Type index="486" level="high" isAddDropbox="true" desc="开启关闭数据业务开关次数"/>
+    <Type index="487" level="high" isAddDropbox="true" desc="数据业务恢复成功次数"/>
+    <Type index="488" level="high" isAddDropbox="true" desc="PDN在线时长"/>
+    <Type index="489" level="high" isAddDropbox="true" desc="数据业务断开异常次数"/>
+    <Type index="490" level="high" isAddDropbox="true" desc="非APN错误拨号失败"/>
+    <Type index="491" level="high" isAddDropbox="true" desc="APN错误拨号失败"/>
+    <Type index="492" level="high" isAddDropbox="true" desc="亮屏持续时间"/>
+
+    <!-- ifdef VENDOR_EDIT -->
+    <!-- Bangxu.Li@PSW.NW.DATA, 2019/01/10, add for data collection system -->
+    <Type index="493" level="high" isAddDropbox="true" desc="Data Call返回错误"/>
+    <Type index="494" level="high" isAddDropbox="true" desc="Data Call无返回"/>
+    <!-- endif VENDOR_EDIT -->
+
+    <!-- ifdef VENDOR_EDIT -->
+    <!-- ZhuangYunteng@NETWORK.REG.1748060,2018/12/20 -->
+    <Type index="495" level="high" isAddDropbox="true" desc="acq_cnt"/>
+    <Type index="496" level="high" isAddDropbox="true" desc="screen_off_acq_cnt"/>
+    <Type index="497" level="high" isAddDropbox="true" desc="skip_acq_cnt"/>
+    <Type index="498" level="high" isAddDropbox="true" desc="inactive_fullband_cnt"/>
+    <!-- endif VENDOR_EDIT -->
+    <Type index="509" level="high" isAddDropbox="true" desc="modem_crash_reason"/>
+    <Type index="501" level="high" isAddDropbox="true" desc="后置相机锁定下天线"/>
+    <Type index="502" level="high" isAddDropbox="true" desc="mcfg load失败"/>
+    <!-- Wankang.Zhang@NETWORK.RF., 2020/06/30-->
+    <Type index="504" level="high" isAddDropbox="true" desc="空口检测"/>
+    <!-- Lihai.Zhang@TECH.NW.REG.2302407, 2019/09/02-->
+    <Type index="505" level="high" isAddDropbox="true" desc="VoLTE通话中小区频繁切换"/>
+    <!-- huwujun@TECH.NW.REG.2498154,2019-10-28, add for oem NSA anchor LTE EARFCN-->
+    <Type index="506" level="high" isAddDropbox="true" desc="NSA NR注册时LTE锚点EARFCN"/>
+    <Type index="567" level="high" isAddDropbox="true" desc="CT VOLTE不可用"/>
+    <Type index="473" level="high" isAddDropbox="true" desc="IMS通话挂断无反应"/>
+    <Type index="474" level="high" isAddDropbox="true" desc="IMS拨号无反应"/>
+    <Type index="475" level="high" isAddDropbox="true" desc="IMS通话接听无反应"/>
+    <!-- Guanglei.Si@PSW.NW.IMS.1959358,2019/04/01 -->
+    <Type index="550" level="high" isAddDropbox="true" desc="VOLTE注册失败"/>
+    <Type index="551" level="high" isAddDropbox="true" desc="IMS用户"/>
+    <Type index="552" level="high" isAddDropbox="true" desc="WFC注册失败"/>
+    <Type index="553" level="high" isAddDropbox="true" desc="IMS通话保持失败"/>
+    <Type index="554" level="high" isAddDropbox="true" desc="IMS通话恢复失败"/>
+    <Type index="555" level="high" isAddDropbox="true" desc="IMS电话会议合并失败"/>
+    <Type index="556" level="high" isAddDropbox="true" desc="IMS电话会议合并成功"/>
+    <Type index="557" level="high" isAddDropbox="true" desc="IMS视频通话"/>
+    <Type index="558" level="high" isAddDropbox="true" desc="IMS升级视频通话成功"/>
+    <Type index="559" level="high" isAddDropbox="true" desc="IMS升级视频通话失败"/>
+    <Type index="560" level="high" isAddDropbox="true" desc="IMS降级语音通话成功"/>
+    <Type index="561" level="high" isAddDropbox="true" desc="IMS降级语音通话失败"/>
+    <Type index="562" level="high" isAddDropbox="true" desc="IMS补充业务更新"/>
+    <Type index="563" level="high" isAddDropbox="true" desc="IMS补充业务查询"/>
+    <Type index="564" level="high" isAddDropbox="true" desc="IMS短信发送失败"/>
+    <Type index="565" level="high" isAddDropbox="true" desc="IMS短信接收失败"/>
+    <!-- Guanglei.Si@PSW.NW.IMS.1988838,2019/04/10 -->
+    <Type index="566" level="high" isAddDropbox="true" desc="IMS挂断失败恢复"/>
+    <Type index="568" level="high" isAddDropbox="true" desc="IMS卡相关信息"/>
+    <!-- siguanglei@NETWORK.IMS.476405,2020/10/15, add for IMS key log report -->
+    <Type index="590" level="high" isAddDropbox="true" desc="IMS PDN被拒"/>
+    <Type index="591" level="high" isAddDropbox="true" desc="IMS注册被拒"/>
+    <Type index="592" level="high" isAddDropbox="true" desc="VoLTE通话信息"/>
+    <Type index="593" level="high" isAddDropbox="true" desc="VoLTE ROHC信息"/>
+    <Type index="594" level="high" isAddDropbox="true" desc="VoLTE RLF信息"/>
+    <Type index="595" level="high" isAddDropbox="true" desc="Data RLF信息"/>
+    <Type index="596" level="high" isAddDropbox="true" desc="SCG Failure信息"/>
+    <Type index="597" level="high" isAddDropbox="true" desc="NR RLF信息"/>
+    <Type index="598" level="high" isAddDropbox="true" desc="VOIP通话信息"/>
+    <!-- ifdef OPLUS_BUG_DEBUG -->
+    <!-- ChenChunping@PSW.NW.IMS.2297466, 2020/01/13 -->
+    <Type index="569" level="high" isAddDropbox="true" desc="IMS视频彩铃"/>
+    <!-- endif OPLUS_BUG_DEBUG -->
+    <!-- ifdef OPLUS_FEATURE_CT4G_RECOVERY -->
+    <!-- Xingsui.Yang@NETWORK.REG.2462667, 2019/11/08, FEATURE_4G_SERVICE_RECOVERY_FOR_CT_CARD -->
+    <Type index="507" level="high" isAddDropbox="true" desc="电信坏卡无4G"/>
+    <!-- endif OPLUS_FEATURE_CT4G_RECOVERY -->
+    <!-- ZhuangYunteng@NETWORK.REG.7403,2020/02/11,connect thermal -->
+    <Type index="512" level="high" isAddDropbox="true" desc="thermal_kpis"/>
+    <!-- ZhuYan@Network.RF,2020/03/20, add for modem crash extended-->
+    <Type index="519" level="high" isAddDropbox="true" desc="modem_crash_extended"/>
+    <!-- Xingsui.Yang@NETWORK.IMS.1384131, 2019/07/08 -->
+    <Type index="520" level="high" isAddDropbox="true" desc="IMS_Call_Drop_Q850"/>
+    <Type index="522" level="high" isAddDropbox="true" desc="IMS_MT_Call_Missed"/>
+    <!-- network end -->
+    <!-- ifdef OPLUS_FEATURE_NR_CAP_INQUIRED_FEEDBACK-->
+    <!-- Hongyi.Peng@NETWORK. DATA,2212128,2019/10/23-->
+    <Type index="524" level="high" isAddDropbox="true" desc="VOLTE_CALL_RLF NO SRV"/>
+    <!-- endif OPLUS_FEATURE_NR_CAP_INQUIRED_FEEDBACK -->
+    <!-- ifdef VENDOR_EDIT -->
+    <!-- ZhuangYunteng@NETWORK.REG.7403,2019/10/21,add for EN-DC Pwr Decrease -->
+    <Type index="525" level="high" isAddDropbox="true" desc="scenes info"/>
+    <!-- endif VENDOR_EDIT -->
+    <Type index="526" level="high" isAddDropbox="true" desc="DATA_CALL_RLF NO SRV"/>
+    <!-- ifdef OPLUS_FEATURE_FAST_RECOVERY-->
+    <!-- Qianhua.Shi@NETWORK.DATA.1383229, 2020/02/05, add fast recovery -->
+    <Type index="510" level="high" isAddDropbox="true" desc="dorecovery执行结果"/>
+    <Type index="511" level="high" isAddDropbox="true" desc="dorecovery每日KPI"/>
+    <Type index="518" level="high" isAddDropbox="true" desc="上网慢恢复结果"/>
+    <!-- endif OPLUS_FEATURE_FAST_RECOVERY-->
+    <!-- ifdef OPLUS_FEATURE_GAMESPACE_MT_OPTIMIZATION -->
+    <!-- HouYaming@NETWORK.CALL.2909655, 2020/05/23 -->
+    <Type index="513" level="high" isAddDropbox="true" desc="游戏空间自动拒接来电"/>
+    <!-- endif OPLUS_FEATURE_GAMESPACE_MT_OPTIMIZATION -->
+
+    <!-- HuWujun@NETWORK.REG.2972549,2020/05/14, add for mark the disable mode for AP settings if open the SA-->
+    <Type index="516" level="high" isAddDropbox="true" desc="AP侧设置打开SA mode"/>
+
+    <!--- ifdef OPLUS_FEATURE_LOG_GAMEERR -->
+    <!-- ZhuNian@NETWORK.DATA, 2020/05/27, bugid:51077 -->
+    <Type index="517" level="high" isAddDropbox="true" desc="data_game_err"/>
+    <Type index="581" level="high" isAddDropbox="true" desc="data_game_dur"/>
+    <!--- endif OPLUS_FEATURE_LOG_GAMEERR -->
+
+    <!-- HuWujun@NETWORK.REG, 2020/08/10, add feature for low power mode opt, firstly, only enabled for long standby.-->
+    <Type index="574" level="high" isAddDropbox="true" desc="副卡CS Invalid次数统计"/>
+
+    <!--- ifdef OPLUS_BUG_STABILITY -->
+    <!-- ZhuNian@NETWORK.DATA, 2020/08/11, bugid:275886 -->
+    <Type index="582" level="high" isAddDropbox="true" desc="apn_none"/>
+    <!-- endif OPLUS_BUG_STABILITY -->
+
+    <!--- ifdef OPLUS_FEATURE_DDS_SWITCH -->
+    <!-- ZhuNian@NETWORK.DATA, 2020/05/22, bugid:113928 -->
+    <Type index="583" level="high" isAddDropbox="true" desc="ddsswitch_trigger"/>
+    <Type index="584" level="high" isAddDropbox="true" desc="ddsswitch_res"/>
+    <Type index="585" level="high" isAddDropbox="true" desc="ddsswitch_err"/>
+    <!--- endif OPLUS_FEATURE_DDS_SWITCH -->
+
+    <!--- ifdef OPLUS_FEATURE_DS_CK -->
+    <!-- ZhuNian@NETWORK.DATA, 2020/05/22, bugid:2981757 -->
+    <Type index="586" level="high" isAddDropbox="true" desc="ds_ck_kpi"/>
+    <!--- endif OPLUS_FEATURE_DS_CK -->
+
+    <!-- BaoZhu.Yu@NETWORK.REG,2020/09/16,Add to Disable SA by dump cause -->
+    <Type index="587" level="high" isAddDropbox="true" desc="dump_disable_5g"/>
+
+    <!-- LiWeiqing@NETWORK.REG.2887004, 2020/04/21 add for Key Log for paging issue -->
+    <Type index="572" level="high" isAddDropbox="true" desc="副卡LTE频繁paging"/>
+    <!-- Yu.Liu@NETWORK.REG.2928011, 2020/04/29 add for Key Log for CT card with wrong HPLMN/EHPLMN -->
+    <Type index="573" level="high" isAddDropbox="true" desc="电信卡HPLMN_EHPLMN异常"/>
+
+    <!-- ifdef OPLUS_DEBUG_UIM_SUPPORT_VOLTAGE -->
+    <!-- Wankang.Zhang@TEH.NW.UIM.0, 2020/04/07, add for get the voltages are supported by uim card -->
+    <Type index="627" level="high" isAddDropbox="true" desc="UIM卡只支持3V电压"/>
+    <Type index="628" level="high" isAddDropbox="true" desc="UIM卡只支持1.8V电压"/>
+    <Type index="629" level="high" isAddDropbox="true" desc="UIM卡同时支持1.8V电压和3V电压"/>
+    <!-- endif OPLUS_DEBUG_UIM_SUPPORT_VOLTAGE-->
+
+    <!-- LiangShaowen@NETWORK.REG.190913.2020/08/03, add for elevator event-->
+    <Type index="576" level="high" isAddDropbox="true" desc="elevator_mode_oos"/>
+    <Type index="577" level="high" isAddDropbox="true" desc="elevator_mode_23G"/>
+    <Type index="578" level="high" isAddDropbox="true" desc="elevator_mode_1X"/>
+
+    <!-- ifdef OPLUS_FEATURE_LOG_GAME_PAGING -->
+    <!-- LinJinB@NETWORK.DATA.582577, 2020/09/21, add for paging optimization -->
+    <Type index="436" level="high" isAddDropbox="true" desc="paging_data"/>
+    <!-- endif OPLUS_FEATURE_LOG_GAME_PAGING -->
+
+    <!--- ifdef OPLUS_FEATURE_NR_PREFER -->
+    <!--Zhangwei1@NETWORK.NR_prefer.555901, 2020/11/10, add for NR_prefer key log.-->
+    <Type index="514" level="high" isAddDropbox="true" desc="lte_back_to_sa_duration"/>
+    <Type index="515" level="high" isAddDropbox="true" desc="camp_sa_duration"/>
+    <!--- endif OPLUS_FEATURE_NR_PREFER -->
+
+    <!--HuWuJun@NETWORK.REG, add for SA key log for MTK.-->
+    <Type index="579" level="high" isAddDropbox="true" desc="sa_rach_fail"/>
+    <Type index="580" level="high" isAddDropbox="true" desc="sa_rlf"/>
+    <Type index="588" level="high" isAddDropbox="true" desc="sa_rrc_reestablishment"/>
+    <Type index="589" level="high" isAddDropbox="true" desc="sa_registration_fail"/>
+    <!-- Jingchi.Li@NETWORK.RF.487985, 2020/10/14 add for Key Log for PA Tx Power detection -->
+    <Type index="599" level="high" isAddDropbox="true" desc="PA发射功率检测Error"/>
+    <!-- ifdef OPLUS_FEATURE_FECNE -->
+    <!-- ZhuangYunteng@NETWORK.REG.2072128,2021/08/26,add for fence information -->
+    <Type index="478" level="high" isAddDropbox="true" desc="fence_info"/>
+    <Type index="499" level="high" isAddDropbox="true" desc="fence_events"/>
+    <!-- endif OPLUS_FEATURE_FECNE -->
+
+    <!-- Jingchi.Li@NETWORK.RF., 2021/03/14 add for Key Log for Market PA Selftest Detection -->
+    <Type index="503" level="high" isAddDropbox="true" desc="market_pa_selftest"/>
+    </TypeLevelConfig>
+
+</filter-conf>

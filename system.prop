@@ -31,6 +31,9 @@ sys.osense.critical_lowmem_log_lru=false
 sys.osense.critical_lowmem_log_pss=false
 sys.osense.critical_lowmem_log_meminfo=false
 # Misc
+ro.logd.log.load.on=0
+log.tag.stats_log=S
+log.tag.DeviceStatisticsService=S
 vendor.audio.args.enable.debug.logs=0
 vendor.audio.args.enable.verbose.logs=0
 vendor.audio.gpr.enable.packet.logs=0

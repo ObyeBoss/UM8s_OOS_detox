@@ -16,6 +16,7 @@
 0.0.0.0 cl-data.ads.heytapmobi.com
 0.0.0.0 cloud-log.heytap.com
 0.0.0.0 cloud-log.heytapmobi.com
+#0.0.0.0 controlcenter-api-cn.allawntech.com
 0.0.0.0 cort-report-cn.heytapmobi.com
 0.0.0.0 cpc-assets-cn.heytapmobi.com
 0.0.0.0 cpc-message-cn.heytapmobi.com
@@ -28,6 +29,7 @@
 0.0.0.0 dcs.heytap.com
 0.0.0.0 dcs.heytapmobi.com
 0.0.0.0 dcs.oppo.com
+0.0.0.0 dfs-server-gl.allawntech.com
 0.0.0.0 epoch-cn.cdo.heytapmobi.com
 0.0.0.0 epoch.cdo.oppomobile.com
 0.0.0.0 feedback.heytap.com
@@ -47,8 +49,13 @@
 0.0.0.0 nearx-report.nearx.cn
 0.0.0.0 nearx.cn
 0.0.0.0 ocloud-webdata-cn.heytapmobi.com
+0.0.0.0 omes-sec.heytapmobile.com
 0.0.0.0 oms-forward-cn.heytapmobi.com
+0.0.0.0 pagead2.googlesyndication.com
 0.0.0.0 push-ads-cn.heytapmobi.com
+0.0.0.0 qcc.qualcomm.cn
+0.0.0.0 qcc.qualcomm.com
+0.0.0.0 qdma-awsmtp.qualcomm.com
 0.0.0.0 scene.dc.oppomobile.com
 0.0.0.0 screen-report-cn.allawntech.com
 0.0.0.0 sms.ads.heytapmobi.com

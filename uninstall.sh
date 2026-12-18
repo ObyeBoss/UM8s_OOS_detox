@@ -11,6 +11,18 @@ done
 for h in /data/adb/modules/*/system/etc/hosts /data/adb/modules/*/root/system/etc/hosts; do
   [ -f "$h" ] && sed -i "/^# BEGIN $MODID$/,/^# END $MODID$/d" "$h"
 done
+for f in /data/oplus/os/battery/not_restrict.xml /data/oplus/os/battery/notify_whitelist.xml /data/oplus/os/battery/startinfo_white.xml /data/oplus/os/startup/sys_startup_v3_config_list.xml /data/oplus/os/startup/autostart_white_list.txt /data/oplus/os/startup/associate_white_list.txt /data/oplus/os/config/systemConfigList.xml /data/oplus/os/bpm/sys_elsa_config_list.xml; do
+  if [ -f "${f}.${MODID}.bak" ]; then
+    cat "${f}.${MODID}.bak" > "$f" && rm -f "${f}.${MODID}.bak"
+    if [ -f "${f}.${MODID}.meta" ]; then
+      read -r ug perm con < "${f}.${MODID}.meta"
+      [ -n "$ug" ] && chown "$ug" "$f" 2>/dev/null
+      [ -n "$perm" ] && chmod "$perm" "$f" 2>/dev/null
+      [ -n "$con" ] && [ "$con" != "?" ] && chcon "$con" "$f" 2>/dev/null
+      rm -f "${f}.${MODID}.meta"
+    fi
+  fi
+done
 STATE="/data/adb/.${MODID}-state"
 if [ -f "$STATE" ]; then
   while read -r kind a b c; do
@@ -30,6 +42,7 @@ if [ -f "$STATE" ]; then
         fi
         ;;
       DECONF)
+        cmd device_config clear_override "${a%/*}" "${a#*/}" >/dev/null 2>&1
         if [ "$b" = "null" ] || [ -z "$b" ]; then
           cmd device_config delete "${a%/*}" "${a#*/}" >/dev/null 2>&1
         else
@@ -62,6 +75,7 @@ if [ -f "$STATE" ]; then
         ;;
       GMS_DECONF)
         if [ "$DETOXGMS" = "1" ]; then
+          cmd device_config clear_override "${a%/*}" "${a#*/}" >/dev/null 2>&1
           if [ "$b" = "null" ] || [ -z "$b" ]; then
             cmd device_config delete "${a%/*}" "${a#*/}" >/dev/null 2>&1
           else
