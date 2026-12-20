@@ -16,6 +16,8 @@ persist.sys.midas.ot_enabled=0
 #persist.oplus.theia.enable_kp_freeze_detect=false
 # Disable gaia/olc loggers orchestrator
 persist.sys.dft_process.status=false
+persist.sys.gaia.periodic_dump.enable=false
+persist.sys.alwayson.enable=false
 # Disable Ostats telemetry
 persist.sys.ostatsd.enable=0
 persist.sys.ostatsd.start=0
@@ -69,6 +71,7 @@ persist.sys.log.cache=0
 persist.sys.opdpm.log=0
 persist.sys.hans.log.debug=0
 # OneTrace
+persist.onetrace.binder.debug=false
 persist.onetrace.logmask=0
 persist.onetrace.asyncmask=0
 persist.onetrace.client.memsize=0
@@ -100,7 +103,7 @@ persist.vendor.radio.ril_payload_on=0
 persist.vendor.ims.loglevel=0
 persist.vendor.ssr.enable_ramdumps=0
 persist.traced.enable=0
-persist.sys.oppo.junkmonitor=false
+#persist.sys.oppo.junkmonitor=false
 persist.sys.enable_adsp_dump=0
 persist.sys.enable_venus_dump=0
 persist.sys.doDump.Switch=0

@@ -32,8 +32,6 @@ sys.osense.critical_lowmem_log_pss=false
 sys.osense.critical_lowmem_log_meminfo=false
 # Misc
 ro.logd.log.load.on=0
-log.tag.stats_log=S
-log.tag.DeviceStatisticsService=S
 vendor.audio.args.enable.debug.logs=0
 vendor.audio.args.enable.verbose.logs=0
 vendor.audio.gpr.enable.packet.logs=0
@@ -48,3 +46,12 @@ vendor.gpsdbglog.enable=0
 debug.oiface.trace.switch=0
 sys.oplus.oiface.debuggable=0
 debug.gameopt.npu.qnn.log=0
+# spam silencing
+log.tag.SDM=S
+log.tag.VRR=S
+log.tag.sensors-hal=S
+log.tag.SensorFeature=S
+log.tag.SensorService=S
+log.tag.stats_log=S
+log.tag.OplusTouchDaemon=S
+log.tag.DeviceStatisticsService=S

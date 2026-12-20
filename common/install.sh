@@ -50,7 +50,7 @@ if [ ! -f "$STATE" ]; then
       echo "SETTING $k $(settings get global "$k" </dev/null 2>/dev/null)"
     done
     echo "SYS_SETTING oplus.minidump.log.count $(settings get system oplus.minidump.log.count </dev/null 2>/dev/null)"
-    for deconf in "runtime_native/metrics.write-to-statsd" "wifi/abnormal_connection_failure_bugreport_enabled" "telephony/is_telephony_anomaly_report_enabled" "odad/cobalt_trusted_logging_enabled" "odad/hummingbird_westworld_logging_enabled" "odad/log_classification_latency_westworld" "odad/westworld_logging" "odad/verbose_fa_v1_westworld_logging_enabled" "odad/enable_fa_stats_log_logging" "odad/log_error_model_id_westworld_enabled" "odad/log_model_id_westworld" "odad/log_model_version_westworld" "odad/moirai_additional_metrics_enabled" "odad/mismatch_metrics_v2_enabled" "systemui/notification_memory_logging_enabled"; do
+    for deconf in "runtime_native/metrics.write-to-statsd" "wifi/abnormal_connection_failure_bugreport_enabled" "telephony/is_telephony_anomaly_report_enabled" "bluetooth/INIT_gd_hal_snoop_logger_socket" "bluetooth/INIT_gd_hal_snoop_logger_filtering" "odad/cobalt_trusted_logging_enabled" "odad/hummingbird_westworld_logging_enabled" "odad/log_classification_latency_westworld" "odad/westworld_logging" "odad/verbose_fa_v1_westworld_logging_enabled" "odad/enable_fa_stats_log_logging" "odad/log_error_model_id_westworld_enabled" "odad/log_model_id_westworld" "odad/log_model_version_westworld" "odad/moirai_additional_metrics_enabled" "odad/mismatch_metrics_v2_enabled" "systemui/notification_memory_logging_enabled"; do
       echo "DECONF $deconf $(cmd device_config get "${deconf%/*}" "${deconf#*/}" </dev/null 2>/dev/null)"
     done
     for pkg in $OOS_PKGS; do
@@ -76,7 +76,7 @@ if [ ! -f "$STATE" ]; then
       b=$(echo "$BUCKETS" | awk -v p="$gp:" '$1==p{print $2; exit}')
       [ -n "$b" ] && echo "GMS_BUCKET $gp $b"
     done
-    for deconf in "adservices/fledge_auction_server_enable_debug_reporting" "adservices/fledge_app_package_name_logging_enabled" "adservices/measurement_enable_source_debug_report" "adservices/Measurement__enable_aggregate_debug_reporting" "adservices/cobalt_logging_enabled" "adservices/cobalt_operational_logging_enabled" "adservices/Cobalt__enable_api_call_response_logging" "adservices/topics_cobalt_logging_enabled" "adservices/msmt_attribution_cobalt_logging_enabled" "adservices/msmt_reporting_cobalt_logging_enabled" "adservices/msmt_registration_cobalt_logging_enabled" "adservices/adservice_error_logging_enabled" "adservices/job_scheduling_logging_enabled" "adservices/fledge_auction_server_api_usage_metrics_enabled" "adservices/fledge_auction_server_key_fetch_metrics_enabled" "adservices/measurement_enable_app_package_name_logging" "adservices/measurement_enable_header_error_debug_report" "adservices/topics_epoch_job_battery_constraint_logging_enabled" "aicore/AicLogging__enable_model_and_engine_reuse_logging" "aicore/AicErrorInfo__log_inference_error_details_to_westworld" "aicore/AicSafety__moirai_telemetry_enabled" "device_personalization_services/Captions__enable_clearcut_logging" "device_personalization_services/Overview__enable_pir_westworld_logging" "device_personalization_services/NowPlaying__ambient_music_enable_resource_download_logging" "device_personalization_services/Logging__enable_aiai_clearcut_logging" "device_personalization_services/Overview__enable_pir_clearcut_logging" "device_personalization_services/AutofillVC__enable_clearcut_log" "device_personalization_services/PlatformLogging__enable_platform_logging" "device_personalization_services/Brella__enable_westworld_logging_override" "device_personalization_services/Brella__enable_private_logger_in_pcs" "device_personalization_services/StatsLog__active_users_logger_enabled" "device_personalization_services/SmartNotification__log_brella_metrics_by_private_logger" "on_device_personalization/fcp_enable_client_error_logging" "on_device_personalization/fcp_enable_background_jobs_logging" "on_device_personalization/odp_background_jobs_logging_enabled" "on_device_personalization/odp_enable_client_error_logging"; do
+    for deconf in "adservices/fledge_auction_server_enable_debug_reporting" "adservices/fledge_app_package_name_logging_enabled" "adservices/measurement_enable_source_debug_report" "adservices/Measurement__enable_aggregate_debug_reporting" "adservices/cobalt_logging_enabled" "adservices/cobalt_operational_logging_enabled" "adservices/Cobalt__enable_api_call_response_logging" "adservices/topics_cobalt_logging_enabled" "adservices/msmt_attribution_cobalt_logging_enabled" "adservices/msmt_reporting_cobalt_logging_enabled" "adservices/msmt_registration_cobalt_logging_enabled" "adservices/adservice_error_logging_enabled" "adservices/job_scheduling_logging_enabled" "adservices/fledge_auction_server_api_usage_metrics_enabled" "adservices/fledge_auction_server_key_fetch_metrics_enabled" "adservices/measurement_enable_app_package_name_logging" "adservices/measurement_enable_header_error_debug_report" "adservices/topics_epoch_job_battery_constraint_logging_enabled" "adservices/enable_logged_topic" "adservices/Measurement__enable_both_side_debug_keys_in_reports" "adservices/Measurement__enable_unbounded_reports_with_trigger_context_id" "adservices/fledge_auction_server_enabled_for_report_event" "adservices/fledge_auction_server_enabled_for_report_impression" "adservices/fledge_measurement_report_and_register_event_api_enabled" "aicore/AicLogging__enable_model_and_engine_reuse_logging" "aicore/AicErrorInfo__log_inference_error_details_to_westworld" "aicore/AicSafety__moirai_telemetry_enabled" "device_personalization_services/Captions__enable_clearcut_logging" "device_personalization_services/Captions__enable_feedback" "device_personalization_services/Overview__enable_pir_westworld_logging" "device_personalization_services/NowPlaying__ambient_music_enable_resource_download_logging" "device_personalization_services/Logging__enable_aiai_clearcut_logging" "device_personalization_services/Overview__enable_pir_clearcut_logging" "device_personalization_services/AutofillVC__enable_clearcut_log" "device_personalization_services/Autofill__smart_reply_private_logging_enabled" "device_personalization_services/PlatformLogging__enable_platform_logging" "device_personalization_services/PlatformLogging__enable_metric_wise_populations" "device_personalization_services/Brella__enable_westworld_logging_override" "device_personalization_services/Brella__enable_private_logger_in_pcs" "device_personalization_services/Brella__enable_cobalt_endorsement_options_in_private_logger" "device_personalization_services/StatsLog__active_users_logger_enabled" "device_personalization_services/SmartNotification__log_brella_metrics_by_private_logger" "device_personalization_services/SmartNotification__enable_feedback_manager" "device_personalization_services/SmartNotification__feedback_donation_data_v2_enabled" "device_personalization_services/Superpacks__use_logging_listener" "agent_understander/AgentUnderstander__enable_feedback" "on_device_personalization/fcp_enable_client_error_logging" "on_device_personalization/fcp_enable_background_jobs_logging" "on_device_personalization/odp_background_jobs_logging_enabled" "on_device_personalization/odp_enable_client_error_logging"; do
       echo "GMS_DECONF $deconf $(cmd device_config get "${deconf%/*}" "${deconf#*/}" </dev/null 2>/dev/null)"
     done
     for comp in $OTHER_COMPS; do
@@ -87,24 +87,19 @@ if [ ! -f "$STATE" ]; then
 fi
 
 SPRING_XML="$MODPATH/system/system_ext/oplus/sys_spring_overscroller_config_list.xml"
-if [ -f "$SPRING_XML" ] && command -v pm >/dev/null 2>&1; then
+START_XML="$MODPATH/system/system_ext/etc/sys_startingwindow_config_list.xml"
+if command -v pm >/dev/null 2>&1; then
   USER_PKGS=$(pm list packages -3 2>/dev/null | sed 's/^package://' | tr -d '\r')
   if [ -n "$USER_PKGS" ]; then
-    ui_print "- Adding user apps to OPLUS spring overscroller effect whitelist"
-    awk -v pkgs="$USER_PKGS" 'BEGIN{n=split(pkgs,arr,"\n")} /<\/filter-conf>/{next} {print; if($0~/<white_new>/){l=$0; sub(/.*<white_new>/,"",l); sub(/[<^].*/,"",l); seen[l]=1}} END{for(i=1;i<=n;i++){p=arr[i]; if(p!=""&&!(p in seen)){print "<white_new>"p"</white_new>"; seen[p]=1}}; print "</filter-conf>"}' "$SPRING_XML" > "${SPRING_XML}.tmp" && mv "${SPRING_XML}.tmp" "$SPRING_XML"
+    if [ -f "$SPRING_XML" ]; then
+      ui_print "- Adding user apps to OPLUS spring overscroller effect whitelist"
+      awk -v pkgs="$USER_PKGS" 'BEGIN{n=split(pkgs,arr,"\n")} /<\/filter-conf>/{next} {print; if($0~/<white_new>/){l=$0; sub(/.*<white_new>/,"",l); sub(/[<^].*/,"",l); seen[l]=1}} END{for(i=1;i<=n;i++){p=arr[i]; if(p!=""&&!(p in seen)){print "<white_new>"p"</white_new>"; seen[p]=1}}; print "</filter-conf>"}' "$SPRING_XML" > "${SPRING_XML}.tmp" && mv "${SPRING_XML}.tmp" "$SPRING_XML"
+    fi
+    if [ -f "$START_XML" ]; then
+      ui_print "- Adding user apps to OPLUS splash snapshot whitelist"
+      awk -v pkgs="$USER_PKGS" 'BEGIN{n=split(pkgs,arr,"\n")} /<\/filter-conf>/{next} {print; if($0~/<(i|a|v)>/){l=$0; sub(/.*<(i|a|v)>/,"",l); sub(/[<\/].*/,"",l); seen[l]=1}} END{for(i=1;i<=n;i++){p=arr[i]; if(p!=""&&!(p in seen)){print "    <i>"p"</i>"; seen[p]=1}}; print "</filter-conf>"}' "$START_XML" > "${START_XML}.tmp" && mv "${START_XML}.tmp" "$START_XML"
+    fi
   fi
 fi
-
-bak_data() {
-  local f="$1"
-  [ -f "$f" ] && [ ! -f "${f}.${MODID}.bak" ] && {
-    cp -a "$f" "${f}.${MODID}.bak"
-    echo "$(stat -c '%u:%g %a' "$f" 2>/dev/null) $(ls -Z "$f" 2>/dev/null | awk '{print $1}')" > "${f}.${MODID}.meta"
-  }
-}
-
-for f in /data/oplus/os/battery/not_restrict.xml /data/oplus/os/battery/notify_whitelist.xml /data/oplus/os/battery/startinfo_white.xml /data/oplus/os/startup/sys_startup_v3_config_list.xml /data/oplus/os/startup/autostart_white_list.txt /data/oplus/os/startup/associate_white_list.txt /data/oplus/os/config/systemConfigList.xml /data/oplus/os/bpm/sys_elsa_config_list.xml; do
-  bak_data "$f"
-done
 
 #{ ! $KSU && [ "$(echo "$MAGISK_VER" | awk -F- '{print $NF}')" != "delta" ] && [ "$(echo "$MAGISK_VER" | awk -F- '{print $NF}')" != "kitsune" ]; } && { sed -i -e "1i\\for part in $PARTITIONS; do\n  [ -d \"\$MODDIR/system\$part\" ] && mount -o bind \"\$MODDIR/system\$part\" \$part\ndone" "$POSTFS"; }
