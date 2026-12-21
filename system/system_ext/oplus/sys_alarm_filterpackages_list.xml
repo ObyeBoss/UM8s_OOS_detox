@@ -69,8 +69,8 @@
     <NoWifiAlignBlackArray>com.facebook.system</NoWifiAlignBlackArray>
 
     <!--AlignWhiteArray以下是对齐到5分钟白名单-->
-    <AlignWhiteArray>com.google.android.gms</AlignWhiteArray>
-    <AlignWhiteArray>com.google.android.gsf</AlignWhiteArray>
+    <!--<AlignWhiteArray>com.google.android.gms</AlignWhiteArray>-->
+    <!--<AlignWhiteArray>com.google.android.gsf</AlignWhiteArray>-->
 
     <!--ProxyWhiteArray以下是代理白名单-->
     <ProxyWhiteArray>com.oplus.metis#timer.service.alarm.is.exact</ProxyWhiteArray>
@@ -78,6 +78,7 @@
     <!--FilterPackagesArray以下是一键清理闹钟白名单-->
     <FilterPackagesArray>com.oppo.alarmclock</FilterPackagesArray>
     <FilterPackagesArray>com.coloros.alarmclock</FilterPackagesArray>
+    <FilterPackagesArray>com.oneplus.deskclock</FilterPackagesArray>
     <FilterPackagesArray>com.android.calendar</FilterPackagesArray>
     <FilterPackagesArray>com.coloros.calendar</FilterPackagesArray>
     <FilterPackagesArray>com.android.mms</FilterPackagesArray>
@@ -109,6 +110,7 @@
     <FilterPackagesArray>com.heytap.gamecenter.platformgame.master</FilterPackagesArray>
     <FilterPackagesArray>com.oppo.filemanager</FilterPackagesArray>
     <FilterPackagesArray>com.coloros.filemanager</FilterPackagesArray>
+    <FilterPackagesArray>com.oneplus.filemanager</FilterPackagesArray>
     <FilterPackagesArray>com.oppo.usercenter</FilterPackagesArray>
     <FilterPackagesArray>com.heytap.usercenter</FilterPackagesArray>
     <FilterPackagesArray>com.zdworks.android.zdclock</FilterPackagesArray><!--正点闹钟-->
@@ -118,6 +120,7 @@
     <FilterPackagesArray>com.oppo.gallery3d</FilterPackagesArray><!--相册自动备份-->
     <FilterPackagesArray>com.coloros.videoeditor</FilterPackagesArray>
     <FilterPackagesArray>com.coloros.gallery3d</FilterPackagesArray>
+    <FilterPackagesArray>com.oneplus.gallery</FilterPackagesArray>
     <FilterPackagesArray>com.nearme.romupdate</FilterPackagesArray> <!--20150831-->
     <FilterPackagesArray>com.android.providers.calendar</FilterPackagesArray><!--20150909-->
     <FilterPackagesArray>com.coloros.sau</FilterPackagesArray><!--20151130-->
@@ -224,6 +227,7 @@
     <DeepSleepArray>com.coloros.prome.smsservice/com.ted.android.common.update.TedJobScheduler</DeepSleepArray>
     <DeepSleepArray>com.coloros.phonenoareainquire/.UpdateDatabaseJobService</DeepSleepArray>
     <DeepSleepArray>com.nearme.statistics.rom/.service.UploadJobService</DeepSleepArray>
+    <DeepSleepArray>com.oplus.statistics.rom/.service.UploadJobService</DeepSleepArray>
     <DeepSleepArray>com.heytap.cloud/com.cloud.base.commonsdk.loadmanager.file.SyncFilesJobService</DeepSleepArray>
     <DeepSleepArray>com.heytap.cloud/com.cloud.base.commonsdk.syncmanager.policy.CloudAutoSyncJobService</DeepSleepArray>
     <DeepSleepArray>com.coloros.gallery3d/com.coloros.cloud.agent.gallery.slimming.SlimmingJobService</DeepSleepArray>

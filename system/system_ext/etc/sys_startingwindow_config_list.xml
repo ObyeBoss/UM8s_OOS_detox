@@ -11,6 +11,7 @@
     <quick_back_hot_launch_white>com.heytap.browser</quick_back_hot_launch_white>
     <quick_back_hot_launch_white>com.heytap.market</quick_back_hot_launch_white>
     <quick_back_hot_launch_white>com.coloros.gallery3d</quick_back_hot_launch_white>
+    <quick_back_hot_launch_white>com.oneplus.gallery</quick_back_hot_launch_white>
     <quick_back_hot_launch_white>com.ss.android.ugc.aweme.lite</quick_back_hot_launch_white>
     <quick_back_hot_launch_white>com.canva.editor</quick_back_hot_launch_white>
     <quick_back_hot_launch_white>com.hp.printercontrol</quick_back_hot_launch_white>
@@ -200,6 +201,7 @@
     <i>com.alibaba.android.rimet</i>
     <i>com.chinamobile.snsst</i>
     <i>com.coloros.alarmclock</i>
+    <i>com.oneplus.deskclock</i>
     <i>com.suning.mobile.im.clerk</i>
     <i>com.heytap.speechassist</i>
     <i>com.kugou.android.ringtone</i>
@@ -1726,6 +1728,7 @@
     <ao>com.nearme.instant.platform/org.hapjs.permission.PermissionPromptActivity</ao>
     <ap>jp.naver.line.android</ap>
     <ap>com.coloros.weather2</ap>
+    <ap>net.oneplus.weather</ap>
     <ap>com.zing.zalo</ap>
     <ap>com.instagram.android</ap>
     <ap>com.ss.android.article.news/.activity.MainActivity</ap>

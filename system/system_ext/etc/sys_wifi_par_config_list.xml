@@ -224,7 +224,7 @@
         com.heytap.accessory,com.google.android.permissioncontroller,com.google.android.apps.wellbeing,
         com.oneplus.backuprestore,com.oneplus.filemanager,com.oplus.phonemanager,com.oneplus.soundrecorder,com.oneplus.calculator,
         com.oneplus.deskclock,com.google.android.apps.photos,com.coloros.calendar,com.coloros.familyguard,
-        com.coloros.gallery3d,com.oplus.pantanal.ums,com.android.contacts,com.android.mms</NETWORK_TCP_STATS_SKIP_APP_LIST>
+        com.coloros.gallery3d,com.oneplus.gallery,com.oneplus.deskclock,com.oneplus.calculator,com.oneplus.filemanager,net.oneplus.weather,com.oplus.pantanal.ums,com.android.contacts,com.android.mms</NETWORK_TCP_STATS_SKIP_APP_LIST>
 
     <!-- WIFI BASIC TEAM -->
 

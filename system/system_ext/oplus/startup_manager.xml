@@ -1,5 +1,5 @@
 <filter-conf>
-<version>20260813</version>
+<version>20260815</version>
 <isOpen>1</isOpen>
 <filter-name>sys_startupmanager_config_list</filter-name>
 <!--  start  -->
@@ -394,12 +394,11 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <!-- AssociateStart ProtectWhiteList -->
 <protectPkg>com.alipay.security.mobile.authenticator</protectPkg> <!-- alipay authenticator -->
 <protectPkg>com.google.android.gms</protectPkg>
-<protectPkg>com.google.android.gmss.name</protectPkg>
-<protectPkg>com.google.android.gsf</protectPkg>
+<!-- <protectPkg>com.google.android.gsf</protectPkg>
 <protectPkg>com.android.vending</protectPkg>
 <broadcastPkg>com.idothing.zz</broadcastPkg>
 <protectPkg>com.nearme.note</protectPkg>
-<protectPkg>com.coloros.colorfilestand</protectPkg>
+<protectPkg>com.coloros.colorfilestand</protectPkg> -->
 <!-- CheckCount -->
 <checkCount>2</checkCount>
 
@@ -526,15 +525,18 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <sp pkg="com.coloros.soundrecorder" mask="0010"/>
 <sp pkg="com.coloros.weather.service" mask="1000"/>
 <sp pkg="com.coloros.filemanager" mask="1000"/>
+<sp pkg="com.oneplus.filemanager" mask="1000"/>
 <sp pkg="com.coloros.operationManual" mask="1000"/>
 <sp pkg="com.coloros.lives" mask="1000"/>
 <sp pkg="com.coloros.simsettings" mask="1000"/>
 <sp pkg="com.coloros.gallery3d" mask="1000"/>
+<sp pkg="com.oneplus.gallery" mask="1000"/>
 
 <bootpressurecorepkg>com.android.systemui</bootpressurecorepkg>
 <bootpressurecorepkg>com.android.launcher</bootpressurecorepkg>
 <bootpressurecorepkg>com.android.mtp</bootpressurecorepkg>
 <bootpressurecorepkg>com.coloros.alarmclock</bootpressurecorepkg>
+<bootpressurecorepkg>com.oneplus.deskclock</bootpressurecorepkg>
 <bootpressurecorepkg>com.android.externalstorage</bootpressurecorepkg>
 <bootpressurecorepkg>com.qti.ltebc</bootpressurecorepkg>
 <bootpressurecorepkg>com.android.permissioncontroller</bootpressurecorepkg>
@@ -567,12 +569,13 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <strictmode pkg = "com.coloros.phonemanager" mode = "w"/>
 <strictmode pkg = "com.oplus.phonemanager" mode = "w"/>
 <strictmode pkg = "com.oplus.melody" mode = "w"/>
-<strictmode pkg = "jp.naver.line.android" mode = "w"/>
+<!-- <strictmode pkg = "jp.naver.line.android" mode = "w"/>
 <strictmode pkg = "com.instagram.android" mode = "w"/>
 <strictmode pkg = "com.twitter.android" mode = "w"/>
 <strictmode pkg = "com.facebook.katana" mode = "w"/>
 <strictmode pkg = "com.ss.android.ugc.trill" mode = "w"/>
 <strictmode pkg = "com.coloros.filemanager" mode = "w"/>
+<strictmode pkg = "com.oneplus.filemanager" mode = "w"/> -->
 
 <brIgnoreBlockUntil>android.intent.action.BATTERY_CHANGED</brIgnoreBlockUntil>
 <brIgnoreBlockUntil>android.intent.action.SCREEN_ON</brIgnoreBlockUntil>
@@ -615,6 +618,7 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <StartTracker enable="true" quota = "10" lowMemQuota = "5" resetInterval = "60000" />
 
 <AppCacheClient>com.coloros.gallery3d</AppCacheClient>
+<AppCacheClient>com.oneplus.gallery</AppCacheClient>
 <AppCacheClient>com.oneplus.gallery</AppCacheClient>
 <AppCacheClient>com.oplus.wirelesssettings</AppCacheClient>
 
