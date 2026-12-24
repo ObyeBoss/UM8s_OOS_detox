@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
-<networkpolicyromupdate>
-    <version>2026061423</version>
-    <isOpen>1</isOpen>
-    <ALLOWED_NETWORK_WHILE_BACKGROUND_ENABLED>true</ALLOWED_NETWORK_WHILE_BACKGROUND_ENABLED>
-    <ALLOWED_NETWORK_WHILE_BACKGROUND_APPS>com.oplus.location,com.oplus.melody,com.coloros.oppopods,com.oneplus.twspods,com.heytap.uwbconnect,com.oplus.calendar,com.coloros.calendar,com.oplus.onet,com.coloros.securityguard,com.google.android.marvin.talkback,com.hp.android.printservice,com.google.android.apps.maps,com.google.android.apps.dynamite,com.microsoft.emmx,com.microsoft.teams,com.microsoft.windowsintune.companyportal,com.samsung.android.app.watchmanager,com.teslamotors.tesla,com.coulombtech,dji.mimo,com.ubercab.driver</ALLOWED_NETWORK_WHILE_BACKGROUND_APPS>
-</networkpolicyromupdate>

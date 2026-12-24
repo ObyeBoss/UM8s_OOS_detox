@@ -102,7 +102,7 @@ cp_ch() {
         echo "$FILE" >> "$INFO"
       fi
     fi
-    install -D -m "$PERM" "$OFILE" "$FILE"; case "$OFILE" in *.xml|*.conf|*.so) install -D -m "$PERM" "$OFILE" "${FILE}.stock"; chcon "u:object_r:dump_file:s0" "${FILE}.stock"; chmod 000 "${FILE}.stock"; chown 0:0 "${FILE}.stock" ;; esac
+    install -D -m "$PERM" "$OFILE" "$FILE"
   done
 }
 install_script() {

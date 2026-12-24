@@ -74,13 +74,11 @@ if [ -f "$STATE" ]; then
         [ "$DETOXGMS" = "1" ] && cmd appops set --uid "$a" "$b" "$c" >/dev/null 2>&1
         ;;
       GMS_DECONF)
-        if [ "$DETOXGMS" = "1" ]; then
-          cmd device_config clear_override "${a%/*}" "${a#*/}" >/dev/null 2>&1
-          if [ "$b" = "null" ] || [ -z "$b" ]; then
-            cmd device_config delete "${a%/*}" "${a#*/}" >/dev/null 2>&1
-          else
-            cmd device_config put "${a%/*}" "${a#*/}" "$b" >/dev/null 2>&1
-          fi
+        cmd device_config clear_override "${a%/*}" "${a#*/}" >/dev/null 2>&1
+        if [ "$b" = "null" ] || [ -z "$b" ]; then
+          cmd device_config delete "${a%/*}" "${a#*/}" >/dev/null 2>&1
+        else
+          cmd device_config put "${a%/*}" "${a#*/}" "$b" >/dev/null 2>&1
         fi
         ;;
       IDLE)

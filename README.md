@@ -1,6 +1,7 @@
 # UM8s OP13 OOS/COS Detox
 
 **Target:** OnePlus 13 (`GLO CPH2653` tested) OxygenOS/ColorOS 16/17
+
 **Requirements:** KernelSU (+ its forks) / Magisk / APatch
 
 OnePlus 13 optimization module that removes hidden tracking/telemetry, excessive logging overhead, background drain, improves Wi-Fi/cellular, GPS, app responsiveness, and fast charging
@@ -19,6 +20,7 @@ OnePlus 13 optimization module that removes hidden tracking/telemetry, excessive
 - **GPS / GNSS:** Uses GrapheneOS SUPL/NTP servers for faster, private locks with full positioning and intermediate fixes enabled.
 
 ### Performance & Charging
+- **Global & User-App Tuning:** Extends CN-focused Oplus framework optimization app lists with popular global apps (YouTube/ReVanced/NewPipe, WhatsApp, Telegram, Spotify, Netflix, Chrome, Instagram, Gboard) and automatically detects your installed apps by Play Store category to apply matching launch, scrolling, splash-screen, audio, Wi-Fi/5G, and video-rotation optimizations. *(Note: reflash after installing new apps to pick them up.)*
 - **Storage & Memory:** Enables OnePlus 13's gated F2FS/UFS storage tuning and tiered ZRAM swappiness, plus smoother binder scheduling.
 - **Faster UI & Camera:** Pre-compiles Camera, SystemUI, Settings, and Gallery for faster app launches.
 - **Fast Charging:** Includes updated thermal and PPS/UFCS fast-charging profiles for OnePlus 13.

@@ -224,7 +224,6 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <activityCallerWhitePkg>android.app.cts.uiautomation</activityCallerWhitePkg>
 <activityCallerWhitePkg>android.tests.devicesetup</activityCallerWhitePkg>
 <activityCallerWhitePkg>com.drawelements.deqp</activityCallerWhitePkg>
-<activityCallerWhitePkg>com.google.android.gms</activityCallerWhitePkg>
 <activityCallerWhitePkg>com.google.android.xts.media</activityCallerWhitePkg>
 <activityCallerWhitePkg>com.android.compatibility.common.deviceinfo</activityCallerWhitePkg>
 <activityCallerWhitePkg>com.google.android.exoplayer.playbacktests</activityCallerWhitePkg>
@@ -393,8 +392,8 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 
 <!-- AssociateStart ProtectWhiteList -->
 <protectPkg>com.alipay.security.mobile.authenticator</protectPkg> <!-- alipay authenticator -->
-<protectPkg>com.google.android.gms</protectPkg>
-<!-- <protectPkg>com.google.android.gsf</protectPkg>
+<!-- <protectPkg>com.google.android.gms</protectPkg>
+<protectPkg>com.google.android.gsf</protectPkg>
 <protectPkg>com.android.vending</protectPkg>
 <broadcastPkg>com.idothing.zz</broadcastPkg>
 <protectPkg>com.nearme.note</protectPkg>
@@ -618,7 +617,6 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <StartTracker enable="true" quota = "10" lowMemQuota = "5" resetInterval = "60000" />
 
 <AppCacheClient>com.coloros.gallery3d</AppCacheClient>
-<AppCacheClient>com.oneplus.gallery</AppCacheClient>
 <AppCacheClient>com.oneplus.gallery</AppCacheClient>
 <AppCacheClient>com.oplus.wirelesssettings</AppCacheClient>
 
