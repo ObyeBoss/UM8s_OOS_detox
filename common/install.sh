@@ -413,7 +413,8 @@ fi
 
 f="/system_ext/etc/sys_stability_binder_config.xml"
 if pull_sys "$f"; then
-  sed -i 's|<AnrLogEnhancementHelperDcsSwitch>true</AnrLogEnhancementHelperDcsSwitch>|<AnrLogEnhancementHelperDcsSwitch>false</AnrLogEnhancementHelperDcsSwitch>|g' "$MODPATH/system$f"
+  sed -i -e 's|<AnrLogEnhancementHelperDcsSwitch>true</AnrLogEnhancementHelperDcsSwitch>|<AnrLogEnhancementHelperDcsSwitch>false</AnrLogEnhancementHelperDcsSwitch>|g' \
+         -e 's|<JeCollectSwitch>[0-9]*</JeCollectSwitch>|<JeCollectSwitch>255</JeCollectSwitch>|g' "$MODPATH/system$f"
 fi
 
 f="/system_ext/etc/sys_startingwindow_config_list.xml"
@@ -474,8 +475,8 @@ fi
 f="/system_ext/oplus/bsp_stability_theia_switch.xml"
 if pull_sys "$f"; then
   t="$MODPATH/system$f"
-  sed -i -e 's|<\(commonAppCrashEvent\|commonAppAnrEvent\|pointEvent\|fdLeakRusEvent\|screenShotEvent\|bqErrorRusEvent\)>1</\1>|<\1>0</\1>|g' \
-         -e 's|\(logtype\|triallogtype\|commlogtype\)="0x[0-9A-Fa-f]*"|\1="0x00000000"|g' "$t"
+  sed -i -e 's#<\(commonAppCrashEvent\|commonAppAnrEvent\|pointEvent\|fdLeakRusEvent\|screenShotEvent\|bqErrorRusEvent\|crashboxMode\|anrReportFreqEnable\)>1</\1>#<\1>0</\1>#g' \
+         -e 's#\(logtype\|triallogtype\|commlogtype\)="0x[0-9A-Fa-f]*"#\1="0x00000000"#g' "$t"
 fi
 
 f="/system_ext/oplus/sys_app_switch_config.xml"
@@ -603,6 +604,13 @@ if pull_sys "$f"; then
   append_csv_tag "$t" "<WIFI_SMART_GEAR_APP_WHITE_LIST>" "com.android.chrome com.instagram.android com.spotify.music com.whatsapp org.telegram.messenger org.thunderdog.challegram"
 fi
 
+f="/system_ext/etc/gaia/bsp_exception_log_upload_config.xml"
+if pull_sys "$f"; then
+  t="$MODPATH/system$f"
+  sed -i -e 's|<dailyTotalSizeLimit>[0-9][0-9]*</dailyTotalSizeLimit>|<dailyTotalSizeLimit>0</dailyTotalSizeLimit>|g' \
+         -e 's|dailyReportCountLimit="[0-9][0-9]*"|dailyReportCountLimit="0"|g' "$t"
+fi
+
 f="/system_ext/etc/Meta_Audio_Policy.xml"
 if pull_sys "$f"; then
   t="$MODPATH/system$f"
@@ -675,6 +683,13 @@ for f in /my_region/etc/oplus_carrier_config.xml /my_region/global/etc/extension
   fi
 done
 
+for f in /my_product/cust/ROW/etc/extension/com.oplus.app-features.xml /my_region/etc/extension/com.oplus.app-features.xml /my_stock/etc/extension/com.oplus.app-features.xml; do
+  if pull_ov "$f"; then
+    t="$OV$f"
+    sed -i -E 's#(name="(dft\.logkit\.(ostorage|feedback_server)_url|com\.oplus\.camera\.camera_log_unlock_login_url|com\.oplus\.dcs\.(tech|data)\.url)"[[:space:]]+args="String:)[^"]*"#\1"#g' "$t"
+  fi
+done
+
 pull_ov "/my_stock/etc/extension/sys_mm_swap_config.xml"
 pull_ov "/my_stock/etc/extension/sys_osense_memcg_config.xml"
 
@@ -731,6 +746,7 @@ if pull_ov "$f"; then
   sed -i -e 's|<is_upload_dcs>1</is_upload_dcs>|<is_upload_dcs>0</is_upload_dcs>|g' \
          -e 's|<is_upload_log>1</is_upload_log>|<is_upload_log>0</is_upload_log>|g' \
          -e 's|<is_upload_errlog>1</is_upload_errlog>|<is_upload_errlog>0</is_upload_errlog>|g' "$t"
+  awk '/<is_capture_log>/{sc=1} /<is_record_history>/{sr=1} /<\/filter-conf>/{if(!sc) print "    <is_capture_log>0</is_capture_log>"; if(!sr) print "    <is_record_history>0</is_record_history>"} {print}' "$t" > "$t.tmp" && mv "$t.tmp" "$t"
 fi
 
 ui_print "- Populating OPLUS configs with user apps"

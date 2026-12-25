@@ -613,6 +613,7 @@ com.huawei.android.pushselfshow.permission.RequestPermissionsActivity
 <startupBlackPkg mode="add" pkgName="com.facebook.system"/>
 
 <stoppedSendBootCompletedPolicy>1</stoppedSendBootCompletedPolicy>
+<enableUploadContentAliveSwitch>false</enableUploadContentAliveSwitch>
 
 <StartTracker enable="true" quota = "10" lowMemQuota = "5" resetInterval = "60000" />
 
