@@ -9,6 +9,7 @@ OGUARD="/data/oplus/os/bpm/sys_oguard_config_list.xml"
 STARTUP_V3="/data/oplus/os/startup/sys_startup_v3_config_list.xml"
 SYSCFG="/data/oplus/os/config/systemConfigList.xml"
 STRIP="com.coloros.digitalwellbeing|com.coloros.personalassistant|com.heytap.browser|com.coloros.mcs|com.heytap.health|com.heytap.htms|com.heytap.mcs|com.heytap.music|com.oplus.themestore|com.oplus.engineercamera|com.oplus.engineermode|com.oplus.engineernetwork|com.oplus.healthservice|com.oplus.lfeh|com.oplus.logkit|com.oplus.olc|com.oplus.onetrace|com.oplus.postmanservice|com.oplus.powermonitor|com.oplus.qualityprotect|com.oplus.statistics.rom|com.oplus.stdid|com.oplus.stdsp|com.oplus.thirdkit|com.qti.qcc|com.oplus.crashbox"
+STRIP_OTA="com.oplus.ota|com.oplus.sau"
 STRIP_FB="com.facebook.appmanager|com.facebook.katana|com.facebook.lite|com.facebook.mlite|com.facebook.orca|com.facebook.services|com.facebook.system"
 
 bind_ro() {
@@ -23,7 +24,7 @@ bind_ro() {
 
 [ -f "$SYSCFG" ] && awk -v re="$STRIP|$STRIP_FB" 'BEGIN{gsub(/\./,"\\.",re); pat="(>("re")([:<.])|pkg=\"("re")\")"} /<(RemoveTaskFilterPkg|RemoveTaskFilterProcessNew|KillRestartServicePro|KillRestartServiceProNew|ProtectSelfWhiteList|ProtectSelfPolicy|appServiceRestrictedpProtectlist)/&&$0~pat{next} {gsub(/<SystemDumpHeapEnable>true<\/SystemDumpHeapEnable>/,"<SystemDumpHeapEnable>false</SystemDumpHeapEnable>"); print}' "$SYSCFG" > "$P/systemConfigList.xml" && bind_ro "$SYSCFG" "$P/systemConfigList.xml"
 
-[ -f "$STARTUP_V3" ] && awk -v re="$STRIP|$STRIP_FB|com.heytap.cloud|com.heytap.market|com.oplus.aiunit|com.oplus.cosa|com.oplus.aimemory|com.oplus.safecenter" 'BEGIN{skip=0; gsub(/\./,"\\.",re); pat="\"("re")\""} skip{if($0~/<\/startup>/){skip=0}; next} /<prestart[[:space:]]/&&$0~pat{next} /<item[[:space:]]/&&$0~pat{next} /<startup[[:space:]]/&&$0~pat{if($0!~/(\/>|<\/startup>)/){skip=1}; next} {print}' "$STARTUP_V3" > "$P/sys_startup_v3_config_list.xml" && bind_ro "$STARTUP_V3" "$P/sys_startup_v3_config_list.xml"
+[ -f "$STARTUP_V3" ] && awk -v re="$STRIP|$STRIP_FB|$STRIP_OTA|com.heytap.cloud|com.heytap.market|com.oplus.aiunit|com.oplus.cosa|com.oplus.aimemory|com.oplus.safecenter" 'BEGIN{skip=0; gsub(/\./,"\\.",re); pat="\"("re")\""} skip{if($0~/<\/startup>/){skip=0}; next} /<prestart[[:space:]]/&&$0~pat{next} /<item[[:space:]]/&&$0~pat{next} /<startup[[:space:]]/&&$0~pat{if($0!~/(\/>|<\/startup>)/){skip=1}; next} {print}' "$STARTUP_V3" > "$P/sys_startup_v3_config_list.xml" && bind_ro "$STARTUP_V3" "$P/sys_startup_v3_config_list.xml"
 
 for wl in /data/oplus/os/startup/autostart_white_list.txt /data/oplus/os/startup/associate_white_list.txt; do
   name="${wl##*/}"; [ -f "$wl" ] && awk -v re="$STRIP|$STRIP_FB" 'BEGIN{gsub(/\./,"\\.",re); pat="^("re")$"} $0!~pat{print}' "$wl" > "$P/$name" && bind_ro "$wl" "$P/$name"

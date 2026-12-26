@@ -122,7 +122,8 @@ PKGS_VOIP_ADD="org.telegram.messenger|$PKGS_TG_ALT|com.discord"
 PKGS_MEDIA_ADD="com.spotify.music|com.netflix.mediaclient"
 PKGS_IOBOOST_ADD="$PKGS_YT_ALT|org.telegram.messenger|$PKGS_TG_ALT|$PKGS_MEDIA_ADD"
 
-STRIP_DOZE="com.android.vending|com.android.cellbroadcastreceiver|com.google.android.gms|com.google.android.gsf|com.google.android.feedback|com.heytap.browser|com.heytap.cloud|com.heytap.health|com.heytap.instant.platform|com.heytap.market|com.heytap.mcs|com.heytap.pictorial|com.heytap.smarthome|com.heytap.themestore|com.heytap.usercenter|com.coloros.browser|com.coloros.safecenter|com.nearme.browser|com.nearme.feedback1|com.nearme.gamecenter|com.nearme.instant.platform|com.nearme.statistics.rom|com.nearme.sync|com.oppo.usercenter|com.oppoex.afterservice|com.oplus.ebadge|com.oplus.matrix|com.oplus.ota|com.oplus.romupdate|com.oplus.sau|com.realmecomm.app|com.realmestore.app"
+STRIP_OTA="com.oplus.ota|com.oplus.sau"
+STRIP_DOZE="com.android.vending|com.android.cellbroadcastreceiver|com.google.android.gms|com.google.android.gsf|com.google.android.feedback|com.heytap.browser|com.heytap.cloud|com.heytap.health|com.heytap.instant.platform|com.heytap.market|com.heytap.mcs|com.heytap.pictorial|com.heytap.smarthome|com.heytap.themestore|com.heytap.usercenter|com.coloros.browser|com.coloros.safecenter|com.nearme.browser|com.nearme.feedback1|com.nearme.gamecenter|com.nearme.instant.platform|com.nearme.statistics.rom|com.nearme.sync|com.oppo.usercenter|com.oppoex.afterservice|com.oplus.ebadge|com.oplus.matrix|com.oplus.romupdate|$STRIP_OTA|com.realmecomm.app|com.realmestore.app"
 STRIP_RESTORE="com.oplus.thirdkt|com.oplus.themestore|com.heytap.market|com.heytap.themestore"
 STRIP_OOMADJ="com.heytap.quicksearchbox|com.heytap.health|com.oplus.stdid"
 
@@ -536,11 +537,12 @@ fi
 f="/system_ext/oplus/startup_config.xml"
 if pull_sys "$f"; then
   t="$MODPATH/system$f"
-  awk -v pkgs="$OOS_PKGS" '
-    BEGIN {n=split(pkgs, bp, " ")}
+  awk -v pkgs="$OOS_PKGS" -v ota="$STRIP_OTA" '
+    BEGIN {n=split(pkgs, bp, " "); gsub(/\./,"\\.",ota); ota_pat="<(AppServicesRestrictedDefaultProtect|bootpressue_core|jobtimeoutwhite)>(" ota ")</(AppServicesRestrictedDefaultProtect|bootpressue_core|jobtimeoutwhite)>"}
+    $0~ota_pat{next}
     /<selfDevelopPre>com\.(nearme|heytap)\.<\/selfDevelopPre>/{print "    <!-- " $0 " -->"; next}
     /<AppServicesRestrictedDefaultProtect>(com\.nearme\.statistics\.rom|com\.coloros\.(securepay|familyguard)|com\.heytap\.(openid|market|browser|cloud|themestore)|com\.opos\.ads|com\.oplus\.(securepay|oscenter|thirdkit)|net\.oplus\.odm)<\/AppServicesRestrictedDefaultProtect>/{next}
-    /<bootpressue_core>(com\.coloros\.(securepay|findmyphone)|com\.oplus\.ota)<\/bootpressue_core>/{next}
+    /<bootpressue_core>(com\.coloros\.(securepay|findmyphone))<\/bootpressue_core>/{next}
     /<AppRestrictedServiceControl>net\.oneplus\.weather#/{s_wx=1}
     /<AppServicesRestrictedDefaultProtect>com\.oneplus\.gallery<\/AppServicesRestrictedDefaultProtect>/{s_gal=1}
     /<bootpressue_core>com\.oneplus\.deskclock<\/bootpressue_core>/{s_dc=1}
@@ -558,8 +560,9 @@ fi
 f="/system_ext/oplus/sys_alarm_filterpackages_list.xml"
 if pull_sys "$f"; then
   t="$MODPATH/system$f"
-  awk -v pkgs="$OOS_PKGS" '
-    BEGIN {n=split(pkgs, bp, " ")}
+  awk -v pkgs="$OOS_PKGS" -v ds="$STRIP_OTA|com.oplus.romupdate|com.heytap.cloud|com.coloros.gallery3d" '
+    BEGIN {n=split(pkgs, bp, " "); gsub(/\./,"\\.",ds); ds_pat="<(DeepSleepArray|PkgPlusWhiteArray)>(" ds ")[=/#]"}
+    $0~ds_pat{next}
     /<PkgPlusWhiteArray>com\.heytap\.themestore#/{next}
     /<AlignWhiteArray>/{next}
     /<PkgWhiteArray>com\.oneplus\.deskclock<\/PkgWhiteArray>/{s_dc=1}
@@ -686,7 +689,8 @@ done
 for f in /my_product/cust/ROW/etc/extension/com.oplus.app-features.xml /my_region/etc/extension/com.oplus.app-features.xml /my_stock/etc/extension/com.oplus.app-features.xml; do
   if pull_ov "$f"; then
     t="$OV$f"
-    sed -i -E 's#(name="(dft\.logkit\.(ostorage|feedback_server)_url|com\.oplus\.camera\.camera_log_unlock_login_url|com\.oplus\.dcs\.(tech|data)\.url)"[[:space:]]+args="String:)[^"]*"#\1"#g' "$t"
+    sed -i -E -e 's#(name="(dft\.logkit\.(ostorage|feedback_server)_url|com\.oplus\.camera\.camera_log_unlock_login_url|com\.oplus\.dcs\.(tech|data)\.url)"[[:space:]]+args="String:)[^"]*"#\1"#g' \
+              -e 's#(name="com\.oplusos\.sau\.popUpDialog"[[:space:]]+args="boolean:)true"#\1false"#g' "$t"
   fi
 done
 
